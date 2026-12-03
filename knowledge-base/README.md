@@ -14,16 +14,16 @@ so search it (`grep -i cice knowledge-base/INDEX.md`) rather than edit it.
 
 | Directory | Each page is | For example |
 |---|---|---|
-| `models/` | an ACCESS model: its components, how they run together, where its layout is set, and how its versions are written | `models/access-om3.md` |
-| `components/` | a component model or library: its decomposition, its performance settings and its timers | `components/mom6.md` |
-| `platforms/` | a machine the models run on | `platforms/gadi.md` |
-| `tools/` | a tool that profiles the models or sets up their runs | `tools/access-profiling.md` |
-| `methodology/` | how to design, run and read a profiling study | `methodology/study-design.md` |
-| `optimisation/` | a kind of optimisation: its concepts, where it applies to ACCESS models, and what is still open | `optimisation/io.md` |
-| `studies/` | one study: its question, its setup, the versions it ran with and its results | `studies/access-model-scaling/ACCESS-OM3/dev-MC_25km_jra_ryf.md` |
-| `findings/` | one claim, with its evidence, its confidence and the versions it was obtained with | |
+| [`models/`](models/) | an ACCESS model: its components, how they run together, where its layout is set, and how its versions are written | `models/access-om3.md` |
+| [`components/`](components/) | a component model or library: its decomposition, its performance settings and its timers | `components/mom6.md` |
+| [`platforms/`](platforms/) | a machine the models run on | `platforms/gadi.md` |
+| [`tools/`](tools/) | a tool that profiles the models or sets up their runs | `tools/access-profiling.md` |
+| [`methodology/`](methodology/) | how to design, run and read a profiling study | `methodology/study-design.md` |
+| [`optimisation/`](optimisation/) | a kind of optimisation: its concepts, where it applies to ACCESS models, and what is still open | `optimisation/io.md` |
+| [`studies/`](studies/) | one study: its question, its setup, the versions it ran with and its results | `studies/access-model-scaling/ACCESS-OM3/dev-MC_25km_jra_ryf.md` |
+| [`findings/`](findings/) | one claim, with its evidence, its confidence and the versions it was obtained with | |
 
-[`templates/`](templates/) has a template for each
+[`glossary.md`](glossary.md) defines the terms, [`templates/`](templates/) has a template for each
 directory, and [`schema.yaml`](schema.yaml) holds the vocabularies that the check enforces.
 
 ## Reading a page
@@ -94,7 +94,7 @@ by its own link, such as `https://forum.access-hive.org.au/t/5446/5`.
 
 - Cite the source of each claim next to it, with a permalink.
 - Give an SU cost, a number of simulated years per day (SYPD), or any other derived metric only where the
-  source states it. These are computed by access-profiling, never here. A
+  source states it. These are computed by [access-profiling](tools/access-profiling.md), never here. A
   metric it does not compute yet is a gap to fill there, not a calculation to do in a page or a notebook.
 - Put what is not verified under "Open questions", not in the text.
 - Information whose versions can't be established yields no finding. A person's account, or runs a person
