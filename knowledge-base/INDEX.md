@@ -85,7 +85,7 @@ None yet.
 
 ### Findings: ACCESS-rOM3
 
-None yet.
+- [ACCESS-rOM3 Pan-Antarctic 4 km scales almost linearly up to 24 nodes](findings/rom3-panan4km-scaling.md): ACCESS-rOM3 Pan-Antarctic 4 km scales almost linearly from 5 to 24 Sapphire Rapids nodes, to about 70% at 60; production runs use 48 nodes, at about 80%. (medium confidence, 2026-10-06) · versions: claireyung/access-om3-configs@b4372bea8f61 (access-rom3-panan4km-iceshelf), access-om3/pr189-19 · applies to: ACCESS-rOM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-ESM1.5
 
