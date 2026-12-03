@@ -35,8 +35,14 @@ The settings of each release are on [PIO](../components/pio.md#performance-setti
   on the 25km)". The 8 km figure is from "a 1-day run"
   ([27f2bbb](https://github.com/ACCESS-NRI/access-om3-configs/commit/27f2bbb9ef79587e273f0235aae507aacabb6c90),
   `dev-MC_8km_jra_ryf`; [1f85a1e](https://github.com/ACCESS-NRI/access-om3-configs/commit/1f85a1ed2b893593e77d77efe3ac3e60d4afcc97),
-  `dev-MC_25km_jra_ryf`). The commits do not state the versions of the test runs; at these commits the configurations
-  load `access-om3/pr264-25` and `access-om3/2026.05.004`. At 8 km, the mediator also went back to `netcdf4p`
+  `dev-MC_25km_jra_ryf`). The runs are in issue 1901. At 8 km, one 1-day run with each rearranger, with
+  `access-om3/2026.05.004` on 8424 cores and 14 I/O tasks with a stride of 104 for the 1749 mediator PETs:
+  `med_phases_restart_write` took 583 s and 33 s in `ESMF_Profile.summary`, and the run 21.4 and 11.9 minutes
+  ([1901](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901)). At 25 km, three consecutive 1-day runs with
+  each, of the JRA55 IAF configuration with 4 I/O tasks for 274 PETs: 60 to 64 s and 5 to 7 s
+  ([comment](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901#issuecomment-6786043270)), "with the
+  released model" ([comment](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901#issuecomment-6785331654)).
+  Neither states the commit of the configuration. At 8 km, the mediator also went back to `netcdf4p`
   from `pnetcdf`: "with the box rearranger it is as fast as `pnetcdf`"
   ([27f2bbb](https://github.com/ACCESS-NRI/access-om3-configs/commit/27f2bbb9ef79587e273f0235aae507aacabb6c90)).
   `release-MC_25km_jra_ryf-2.0-beta` still has the subset rearranger for the mediator
@@ -49,6 +55,10 @@ The settings of each release are on [PIO](../components/pio.md#performance-setti
   "more CICE IO tasks (28) cut the run time further. This exact set of IO task counts has not been tested". At 1f85a1e
   the 25 km gives each 2 tasks with a stride of 104, and "The IO task changes were not tested separately"
   ([nuopc.runconfig L309-L342](https://github.com/ACCESS-NRI/access-om3-configs/blob/1f85a1ed2b893593e77d77efe3ac3e60d4afcc97/nuopc.runconfig#L309-L342)).
+  PIO rejects `pio_numiotasks * pio_stride > ntasks` "even when all the IO ranks exist": 3 tasks with a stride of 104
+  on the 274 ranks of the 25 km "fails with `PIO_EINVAL`, and the model aborts at startup with no error message".
+  This is reported upstream as NCAR/ParallelIO issue 1986, and tuning the counts per configuration is still to do
+  ([1901](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901#issuecomment-7178993418), 2026-11-26).
   No configuration sets asynchronous I/O tasks ([PIO](../components/pio.md#performance-settings)).
 - **MOM6** writes netCDF-4 with `deflate_level = 4` and `shuffle`, and `diag_manager_nml` sets
   `flush_nc_files = .true.`
@@ -108,7 +118,7 @@ runs ([5520/20](https://forum.access-hive.org.au/t/5520/20)).
 ## Open questions
 
 - The best I/O task counts and strides for the mediator and CICE6 at 8 km and 25 km: the commits say this set "has not
-  been tested", and their timings state no versions.
+  been tested", and issue 1901 leaves their tuning to do.
 - What the box rearranger saves for the mediator's history and CICE6's restarts, beside the mediator restart.
 - Whether asynchronous PIO tasks (`pio_asyncio_ntasks`) would hide the mediator's writes.
 - What `flush_nc_files = .true.` and the density diagnostics cost at the current releases.

@@ -33,7 +33,7 @@ explains the mechanics. This page gives the choices behind a study, their pitfal
   `"modules": {"use": ["/g/data/vk83/modules"], "load": ["access-om3/2026.05.004"]}`
   ([experiments.md L61-L79](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md#L61-L79)).
   The module loaded is then the `model_version`. The ESM1.6 study loads a prerelease module, `access-esm1p6/pr221-2`,
-  without saying why ([piControl-2.0](../studies/access-model-scaling/ACCESS-ESM1.6/piControl-2.0.md#setup)).
+  a test build of an unmerged pull request, without saying why ([piControl-2.0](../studies/access-model-scaling/ACCESS-ESM1.6/piControl-2.0.md#setup)).
 - Another release or a fork keeps the application and changes the control, a `GitControlSource`
   ([experiments.md L95-L97](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md#L95-L97));
   a configuration that no preset describes is read with `from_control`

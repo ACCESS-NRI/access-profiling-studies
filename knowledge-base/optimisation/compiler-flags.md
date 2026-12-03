@@ -48,6 +48,19 @@ tags: [compiler-flags, reproducibility, cost]
   ([spack.yaml L16-L99](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.002/spack.yaml#L16-L99)) and Spack 1.1
   ([versions.json](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.002/config/versions.json)); `2026.05.004`,
   which `release-MCW_100km_era_iaf-1.0-beta` loads, has the same flags.
+- `access-om3/pr189-19`, which the ACCESS-rOM3 ice-shelf study ran, adds `-O3 -flto` to those flags, and link flags
+  with `-O3 -flto -fuse-ld=lld`, for access3, CICE6, MOM6, access3-share, the generic tracers, mocsy, ESMF and FMS
+  ([spack.yaml L16-L83](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L16-L83)).
+  Its pull request includes the "Compiler flag changes from" pull request 142
+  ([189](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/189)), and was closed unmerged on 2026-11-30. Commits of 142
+  take its flags "from PR of panan optimisation" and make them "consistent with compiler_flag 2" of pull request 148
+  ([ccf5862](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/ccf586232a8d8cb18ebb464b135c2cbb236aaeac),
+  [57dd42b](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/57dd42b28cc39dc4852f1001ef9ec7b0950be9bf)). Pull request 113, the Pan-Antarctic
+  optimisation, compared builds in 5-day runs, best of 1 to 3, with mixed results for `-flto`
+  ([113](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/113)). Pull request 148 compared three sets of flags in 2-day
+  runs of the 25 km, five of each, and found that "compiler_flag_2 consistently achieves the lowest mean and median
+  timestep runtime" ([comment](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/148#issuecomment-3379203150)). Neither
+  is recorded here yet.
 - As of `2026.11.000`, access3 has `+ipo`, which "also enables IPO for CICE"
   ([a881703](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/a881703ed9125917aa5d57e0289e14bb4faeb8e6);
   [spack.yaml L21-L27](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.11.000/spack.yaml#L21-L27)) "so the CICE
@@ -56,7 +69,18 @@ tags: [compiler-flags, reproducibility, cost]
   [access3 package.py L83-L86](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.11.005/spack_repo/access/nri/packages/access3/package.py#L83-L86)).
 - **Profile-guided builds.** As of `27f2bbb`, `dev-MC_8km_jra_ryf` loads `access-om3/pr264-25`, a pre-release of
   ACCESS-OM3 pull request 264 ([config.yaml L23](https://github.com/ACCESS-NRI/access-om3-configs/blob/27f2bbb9ef79587e273f0235aae507aacabb6c90/config.yaml#L23)),
-  built from a commit not recorded here. Every commit of the pull request from `d14209c` (2026-09-10, "the profiling
+  deployed on 2026-10-08 from [`a28d563`](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/a28d5635d24286783c0c501b79d1126bf525bc35)
+  ([comment](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/264#issuecomment-6058404118)), a commit that a later
+  rebase replaced in the pull request. That build gives every package with flags but ParallelIO the profile, and has
+  no `+ipo`
+  ([spack.yaml L20-L115](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/a28d5635d24286783c0c501b79d1126bf525bc35/spack.yaml#L20-L115)).
+  In one 1-day run of the 8 km at 8424 cores with each build, both with the box rearranger for the mediator, the
+  wall time was 11.9 min with `access-om3/2026.05.004` and 7.8 min with `pr264-25`
+  ([1901](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901#issuecomment-6741456983)). The builds differ
+  in more than their flags: `pr264-25` has OpenMPI 5.0.8 for 4.1.7, MOM6 and the generic tracers at commits for
+  releases, CICE6 with `+io_timers`, ParallelIO with `+logging +pnetcdf`, and access-spack-packages at a commit for
+  `2026.09.005` ([2026.05.004 spack.yaml](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.004/spack.yaml)).
+  So this does not measure the profile alone. Every commit of the pull request from `d14209c` (2026-09-10, "the profiling
   data from a 10-day run using the C-grid") to its head `681c38e` (2026-11-28) adds `-fprofile-use=` with that 8 km
   profile and builds with OpenMPI 5.0.8. At the head, the profile is in the flags of every package with flags but
   ParallelIO, and access3 and CICE6 have `+ipo`, as since `e854f87` (2026-11-13)
@@ -125,6 +149,8 @@ AVX2-style flags", to be tested for performance ([5906/7](https://forum.access-h
 
 - What do ACCESS-OM3's `-march=sapphirerapids -mtune=sapphirerapids -unroll` save, and does `-unroll` change answers?
 - What do IPO and the 8 km profile save at 8 km and 25 km, and does a profile from one configuration help others?
+- What ACCESS-OM3 pull requests 113 and 148 measured, with their versions: their runs are candidates to package
+  ([package-runs](../../skills/package-runs/SKILL.md)).
 - Which of Spack 1.1's architecture flags changed ACCESS-OM3's answers, and which `-march` wins when both are set?
 - Would MOM5 and CICE5 gain from flags for Sapphire Rapids, in place of `-xCORE-AVX2`, in ACCESS-OM2 and ESM1.6?
 - Which flag of the optimised UM7 build changed the restarts, and what does each of the others save?

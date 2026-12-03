@@ -45,7 +45,10 @@ The driver places each component on its ranks and sets up [PIO](pio.md) for each
   Its CMEPS submodule is at [`2ebe617317e07700df8a2e96f2f79165a83c5a5a`](https://github.com/ACCESS-NRI/CMEPS/tree/2ebe617317e07700df8a2e96f2f79165a83c5a5a).
   For another release, read its `spack.yaml` and the access3 package of the access-spack-packages tag it uses
   (named in `config/versions.json` for 2026.05.002, in `spack.yaml` for 2026.05.004).
-- The version in `access-om3/pr189-19`, a pre-release build, was not checked.
+- `access-om3/pr189-19`, a pre-release build, pins the same access3 and access3-share with the same
+  access-spack-packages `2026.06.000` as `2026.05.002`, so it has the same CMEPS
+  ([spack.yaml L16-L46](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L16-L46);
+  [versions.json](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/config/versions.json)).
 
 ## Decomposition
 

@@ -39,6 +39,17 @@ Cells are numbered from 0, in the order of the [notebook][nb] at `ac39fbf`.
   [cell 3][nb]). The notebook does not change the modules, so the model is the prerelease `access-om3/pr189-19`
   that its config.yaml loads from `/g/data/vk83/prerelease/modules`
   ([config.yaml](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/config.yaml#L83-L89)).
+  That build was deployed on 2026-06-22 from
+  [`1e97b1e`](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/1e97b1e14d0fc877efb0a34a7801ebae55056adb), the head of
+  ACCESS-OM3 pull request 189
+  ([comment](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/189#issuecomment-4766508825)). It builds MOM6 from the
+  `dev/gfdl+access+isf` branch of ACCESS-NRI/MOM6: NOAA-GFDL/MOM6 `dev/gfdl` at `3d479de`, with the ACCESS changes of
+  the `2026.05` branch and the ice-shelf changes ([189](https://github.com/ACCESS-NRI/ACCESS-OM3/pull/189)). Its
+  `spack.yaml` differs from that of `access-om3/2026.05.002`, with the same access-spack-packages `2026.06.000`, only
+  in that MOM6, in adding `-O3 -flto` to the compiler flags, and in adding link flags with `-O3 -flto -fuse-ld=lld`
+  ([spack.yaml L16-L83](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L16-L83);
+  [versions.json](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/config/versions.json);
+  [compiler flags](../../../optimisation/compiler-flags.md)). The pull request was closed unmerged on 2026-11-30.
   The configuration asks for 4992 cores of the `normalsr` queue
   ([config.yaml](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/config.yaml#L23-L24)).
   The notebook removes `project`, `postscript`, `collate` and `mem`, turns off Payu's metadata and turns on ESMF's
@@ -130,9 +141,6 @@ configuration is still under development, on a fork. Findings drawn from this st
   ([nuopc.runconfig](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/nuopc.runconfig#L30-L52),
   [MOM_input](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/MOM_input#L740-L742)).
   Whether the production layout runs as fast as the 48-node layout tested here is not measured.
-- Which build `access-om3/pr189-19` is, is not stated. ACCESS-NRI/ACCESS-OM3 pull request 189 (head
-  [`1e97b1e`](https://github.com/ACCESS-NRI/ACCESS-OM3/commit/1e97b1e14d0fc877efb0a34a7801ebae55056adb),
-  2026-06-22, on the branch `cy-ice-shelf-dev-nolatenticeberg`) may be its source; this is not verified.
 - The efficiency plot of [cell 12][nb] shows the 8- and 12-node points above the ideal line; the text does not
   comment on them.
 - The notebook names CICE6 only as the "likely" bottleneck, calls this "well known" without a reference, and

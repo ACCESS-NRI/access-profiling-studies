@@ -104,7 +104,8 @@ timers ([OASIS3-MCT](../components/oasis3-mct.md#timers); [libaccessom2](../comp
 ## Open questions
 
 - Whether and when access-profiling will compute SYPD and costs in SU: its repository at v0.3 does not mention
-  them beyond the abbreviation SU, and its issues could not be read.
+  them beyond the abbreviation SU, and [access-profiling issue 136](https://github.com/ACCESS-NRI/access-profiling/issues/136)
+  asks for them (2026-12-03).
 - Why two studies show efficiencies above 100%: neither measures the cause.
 - Which time a throughput or a cost should count for these models (the whole job, the model run, or the time
   stepping) is not settled by any source here.

@@ -42,7 +42,8 @@ through PIO.
   [L63-L65](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.004/spack.yaml#L63-L65);
   [OM2 spack.yaml L41-L43](https://github.com/ACCESS-NRI/ACCESS-OM2/blob/2026.08.001/spack.yaml#L41-L43)), whose tag
   `pio2_6_8` is commit [`39e558441197b0b98f69b989708b3df22a5d7438`](https://github.com/NCAR/ParallelIO/tree/39e558441197b0b98f69b989708b3df22a5d7438).
-  The version in `access-om3/pr189-19` was not checked.
+  `access-om3/pr189-19` has it too
+  ([spack.yaml L65-L67](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L65-L67)).
 - In ACCESS-OM3, access3-share and `access-cice io_type=PIO` depend on it
   ([access3_share package.py L39-L43](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access3_share/package.py#L39-L43);
   [access_cice L55](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access_cice/package.py#L55)).
@@ -119,7 +120,10 @@ See [reading timers](../methodology/reading-timers.md).
 ## Open questions
 
 - Whether the PIO of the ACCESS-OM3 build has its timing turned on, and where it would write, was not checked.
-- How the number of I/O tasks, the rearranger or the OMPIO aggregators change the run time was not found in a source
-  for these configurations.
+- How the number of I/O tasks or the OMPIO aggregators change the run time was not found in a source for these
+  configurations, beyond the 8 km and 25 km runs of the mediator's rearranger and CICE6's I/O tasks on
+  [I/O](../optimisation/io.md).
 - Whether WW3 uses the PIO settings of `WAV_modelio` was not established (see [WW3](ww3.md#open-questions)).
-- Whether ESMF times the mediator's history and restart phases separately in `ESMF_Profile.summary` was not checked.
+- `ESMF_Profile.summary` times the mediator's restart writes as `[MED] med_phases_restart_write`
+  ([1901](https://github.com/ACCESS-NRI/access-om3-configs/issues/1901)); whether it times the history phase on its
+  own was not checked.
