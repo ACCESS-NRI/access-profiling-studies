@@ -7,18 +7,18 @@ tags: [scaling, layout, cost]
 # Study design
 
 A study answers one question about the performance of one configuration, in a notebook `<Model>/<study>.ipynb`
-here or in another repository (`AGENTS.md`). access-profiling's
+here or in another repository ([AGENTS.md](../../AGENTS.md)). access-profiling's
 [user guide](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/index.md)
 explains the mechanics. This page gives the choices behind a study, their pitfalls, and what the study page records.
 
 ## The question and the decision
 
 - State the question and the decision it informs: a production layout, a build, a setting, or the scaling data of
-  an allocation request (`design-study`). The ESM1.6 study asks
+  an allocation request ([design-study](../../skills/design-study/SKILL.md#1-the-question)). The ESM1.6 study asks
   how piControl scales from 1 to 8 nodes, data that ACCESS-NRI planned for the NCMAS 2027 applications
   ([piControl-2.0](../studies/access-model-scaling/ACCESS-ESM1.6/piControl-2.0.md#question)).
 - Look for earlier answers first: `grep -i <term> knowledge-base/INDEX.md`, then the pages it lists
-  (`design-study`). Compare their
+  ([design-study](../../skills/design-study/SKILL.md#1-the-question)). Compare their
   `obtained_with` with the versions at hand: what other versions show is evidence to weigh, not a fact about these
   ([Versions](../README.md#versions)). Two revisions of one notebook may not measure the same thing: the 2025
   revision of the 25 km study timed 3-day runs, the current one 2-month runs
@@ -27,7 +27,7 @@ explains the mechanics. This page gives the choices behind a study, their pitfal
 ## Versions
 
 - The configuration is a release tag, or a commit of a `dev-` branch, and the model is the module its `config.yaml`
-  loads (`design-study`). Both go in `obtained_with` ([Versions](../README.md#versions)); each page in [models/](../models/) says
+  loads ([design-study](../../skills/design-study/SKILL.md#2-the-configuration-and-the-versions)). Both go in `obtained_with` ([Versions](../README.md#versions)); each page in [models/](../models/) says
   how its versions are written.
 - Another build is loaded through the control options, as in access-profiling's example
   `"modules": {"use": ["/g/data/vk83/modules"], "load": ["access-om3/2026.05.004"]}`
@@ -66,9 +66,9 @@ block size can also change how the ranks are arranged, and nothing checks a choi
   ([concepts L83-L87](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/index.md#L83-L87);
   [manager.py L614-L621](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/manager.py#L614-L621)).
   Choose layouts that fill the nodes ([Gadi](../platforms/gadi.md#charging);
-  `choose-layout`). Fractions of a node are allowed ([experiments.md L327-L328](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md#L327-L328)).
+  [choose-layout](../../skills/choose-layout/SKILL.md#3-the-candidates)). Fractions of a node are allowed ([experiments.md L327-L328](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md#L327-L328)).
 - **The range.** The smallest size is the smallest that runs
-  (`analyse-study`): the ice-shelf configuration needs 5 nodes for its
+  ([analyse-study](../../skills/analyse-study/SKILL.md#gotchas)): the ice-shelf configuration needs 5 nodes for its
   memory ([panan4km_iceshelf](../studies/access-model-scaling/ACCESS-rOM3/panan4km_iceshelf.md#setup)). The
   25 km study spans 1 to 32 nodes, around the 26 of production
   ([dev-MC_25km_jra_ryf](../studies/access-model-scaling/ACCESS-OM3/dev-MC_25km_jra_ryf.md)). The queues' walltime
@@ -99,7 +99,7 @@ block size can also change how the ranks are arranged, and nothing checks a choi
   `medium` ([Confidence](../README.md#confidence)). Repeats are asked for when the experiments first run
   ([payu.md L224-L231](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/payu.md#L224-L231));
   see [run-to-run variability](run-to-run-variability.md).
-- Choose the regions before the runs (`design-study`), since
+- Choose the regions before the runs ([design-study](../../skills/design-study/SKILL.md#designing-a-study)), since
   some logs are written only when turned on: ACCESS-OM3's ESMF summary, which the application turns on itself
   ([ACCESS models L210-L217](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md#L210-L217)),
   or the UM's timers ([UM](../components/um.md#timers);
@@ -114,7 +114,7 @@ Before anything is generated, state to the person who will run it the number of 
 walltime of each, which the plan shows while creating nothing, the runs of each (`nruns`) and the NCI project
 charged ([guide L97-L99](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/guide.md#L97-L99);
 [experiments.md L300-L336](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md#L300-L336);
-`design-study`). Give a cost in SU only when access-profiling computes it, which v0.3 does not ([metrics](metrics.md)). A plan
+[design-study](../../skills/design-study/SKILL.md#4-the-size-of-the-plan)). Give a cost in SU only when access-profiling computes it, which v0.3 does not ([metrics](metrics.md)). A plan
 with more experiments than the question needs calls for a stricter allocation strategy (the same lines of the guide).
 
 ## The notebook
@@ -125,12 +125,12 @@ with more experiments than the question needs calls for a stricter allocation st
 - An agent writes the cells that act on the study (generating, running, archiving, adding, forgetting, deleting),
   and a person runs them; planning, the status, parsing, the tables and the plots change nothing
   ([guide L187-L192](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/guide.md#L187-L192);
-  `AGENTS.md`).
+  [AGENTS.md](../../AGENTS.md)).
 - The manager keeps a record of each experiment, with the CPUs charged in its archived copy, and a study file with
   the package version, the control and the control options of each call
   ([managing-experiments.md L70-L102](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/managing-experiments.md#L70-L102)).
 - Say on the study page whether the study will be revised with each release
-  (`design-study`), as access-model-scaling expects to
+  ([design-study](../../skills/design-study/SKILL.md#5-the-notebook-and-the-page)), as access-model-scaling expects to
   do "when new versions of the models are available"
   ([README L25](https://github.com/ACCESS-NRI/access-model-scaling/blob/ac39fbfd3c2ffeecbd061847bcbd1c7b230d1b2f/README.md#L25)).
   A revision updates the page in place ([Studies and their revisions](../README.md#studies-and-their-revisions)),

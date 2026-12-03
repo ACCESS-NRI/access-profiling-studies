@@ -78,7 +78,7 @@ As of `v0.3` (commit `4c23f5e`, 2026-12-02):
 ## Use it for
 
 - Every study notebook of this repository, which follows its guide and shows `show_versions()`
-  (`AGENTS.md`).
+  ([AGENTS.md](../../AGENTS.md)).
 - The kinds of study its guide lists: a scaling study, the best layout for a budget, a setting varied across sizes, a
   comparison of configurations, a comparison of runs made some other way (`add_experiment_from_directory`, or
   `add_rose_experiment` for a Rose suite), and run-to-run variability

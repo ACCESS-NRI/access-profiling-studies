@@ -66,15 +66,15 @@ No source here gives a statistical reason for three or any other number.
 - Layouts can be ranked by their fastest or by their typical run
   ([best-layout.md L227-L229](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/best-layout.md#L227-L229)):
   choose the reduction that matches the decision, and say which on the page
-  (`analyse-study`).
+  ([analyse-study](../../skills/analyse-study/SKILL.md#1-check-the-runs)).
 - access-profiling's documentation computes the spread, `(max - min) / min`, in the user's own code
   ([L43-L55, L94-L121](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/run-to-run-variability.md#L43-L121)).
   Here, a notebook shows the tables of `aggregate_runs("min")` and `aggregate_runs("max")` side by side, and the
   ratio is a metric to add to access-profiling ([metrics](metrics.md#gaps-to-report-to-access-profiling);
-  `design-study`).
+  [design-study](../../skills/design-study/SKILL.md#gotchas)).
 - The study page records the runs of each experiment; whether they repeat one simulation or continue it; where they
   start (cold, or from which restart files); and which reduction the results use
-  ([study template](../templates/study.md); `analyse-study`).
+  ([study template](../templates/study.md); [analyse-study](../../skills/analyse-study/SKILL.md#1-check-the-runs)).
 
 ## Which differences are worth acting on
 

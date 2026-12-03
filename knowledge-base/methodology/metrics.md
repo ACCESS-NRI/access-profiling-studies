@@ -8,7 +8,7 @@ tags: [scaling, cost, load-balance, timers]
 
 Every derived metric, such as a cost in SU, simulated years per day (SYPD), a speedup or an efficiency, comes from
 access-profiling, never from a notebook or a page here. A metric it lacks is a gap to report there
-(`AGENTS.md`; [No claim without a source](../README.md#no-claim-without-a-source)). A page
+([AGENTS.md](../../AGENTS.md); [No claim without a source](../README.md#no-claim-without-a-source)). A page
 states one only where its source states it, with the source's versions. The terms are defined in the
 [glossary](../glossary.md). This page says which metrics v0.3 gives, and how to read them.
 
@@ -67,7 +67,7 @@ states one only where its source states it, with the source's versions. The term
 As of v0.3, [load imbalance](../glossary.md#load-imbalance) is read by putting `tmax` beside `tavg` and `tmin` of
 the same region, in access-profiling's tables
 ([analysing-data.md L164-L169](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/analysing-data.md#L164-L169);
-`analyse-study`). Its documentation computes `(tmax - tavg) / tavg` in the user's
+[analyse-study](../../skills/analyse-study/SKILL.md#2-read-the-results)). Its documentation computes `(tmax - tavg) / tavg` in the user's
 own code ([analysing-data.md L173-L182](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/analysing-data.md#L173-L182));
 here that ratio is a metric to add to access-profiling, not a calculation for a notebook. CICE's statistics over
 its blocks are not read, only those over its processes
@@ -91,7 +91,7 @@ check what it counted:
   ([README L29](https://github.com/ACCESS-NRI/access-model-scaling/blob/ac39fbfd3c2ffeecbd061847bcbd1c7b230d1b2f/README.md#L29)).
 - **The model's own rates.** CMEPS writes a rate in years per day into `med.log`, which v0.3 does not parse
   ([CMEPS](../components/cmeps.md#timers)). Reading it is a parser to add to access-profiling
-  (`package-runs`).
+  ([package-runs](../../skills/package-runs/SKILL.md#2-check-that-access-profiling-can-read-them)).
 
 ## Gaps to report to access-profiling
 

@@ -101,11 +101,11 @@ page says how to turn them on and how to read them.
   atmosphere, the sea ice and the data runoff take turns on shared cores, beside the ocean
   ([index.md L199-L201](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md#L199-L201)).
 - Read the whole model first, then each part that runs side by side
-  (`analyse-study`). Speeding up a part that the whole model does
+  ([analyse-study](../../skills/analyse-study/SKILL.md#2-read-the-results)). Speeding up a part that the whole model does
   not wait for does not help: in access-profiling's synthetic example, giving the sea ice more cores makes it
   faster, "and yet the whole model gets slower", since the cores come from the ocean, "which the whole model waits
   for" ([best-layout.md L189-L191](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/best-layout.md#L189-L191);
-  `optimise-code`).
+  [optimise-code](../../skills/optimise-code/SKILL.md#gotchas)).
 - ESMF tracing (`ESMF_RUNTIME_TRACE=ON`, with a PET list, which ESMF
   recommends beyond 100 PETs) records when every phase starts and ends
   ([Trace_usage.tex L334-L375](https://github.com/esmf-org/esmf/blob/v8.9.1/src/Infrastructure/Trace/doc/Trace_usage.tex#L334-L375)),

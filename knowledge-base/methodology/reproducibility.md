@@ -7,7 +7,7 @@ tags: [reproducibility, decomposition, compiler-flags]
 # Reproducibility
 
 A change made for performance, to a layout, a build or the code, keeps the answers of the model or changes them
-knowingly (`optimise-code`). This page says what "the same
+knowingly ([optimise-code](../../skills/optimise-code/SKILL.md#4-keep-the-answers)). This page says what "the same
 answers" means for the ACCESS configurations, which changes keep them as far as sources say, and how that is
 checked. See also [bit-for-bit](../glossary.md#bit-for-bit).
 
@@ -118,7 +118,7 @@ which builds CICE `CICE6.6.3-1`, MOM6 `2026.05.001` and ESMF 8.9.1
   ([README L11-L88, L117-L121](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/README.md#L11-L121)).
   Each experiment is a Payu job, of 30 minutes of walltime by default
   ([exp_test_helper.py L19](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/src/model_config_tests/exp_test_helper.py#L19), [L262-L267](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/src/model_config_tests/exp_test_helper.py#L262-L267)),
-  so a person runs it, once its project and size are stated (`AGENTS.md`).
+  so a person runs it, once its project and size are stated ([AGENTS.md](../../AGENTS.md)).
 - `compare-exp-tests --dirs "<exp1> <exp2>"` compares, pair by pair, the checksums of the first run of experiments
   that have already run
   ([README L143-L156](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/README.md#L143-L156); [test_repro.py L22-L50](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/src/model_config_tests/compare_exp_tests/test_repro.py#L22-L50)).
@@ -130,15 +130,15 @@ which builds CICE `CICE6.6.3-1`, MOM6 `2026.05.001` and ESMF 8.9.1
 
 1. Run the configuration before and after the change, with the same inputs, start and length, and compare them
    with `compare-exp-tests`, or run `repro_historical` with the change against the configuration's checksums
-   (`optimise-code`).
+   ([optimise-code](../../skills/optimise-code/SKILL.md#4-keep-the-answers)).
 2. Equal checksums mean equal answers, for what the checksums cover. Otherwise the change of answers is documented
    and agreed with the people who maintain the component
-   (`optimise-code`), and in a release it makes a new major
+   ([optimise-code](../../skills/optimise-code/SKILL.md#4-keep-the-answers)), and in a release it makes a new major
    version
    ([model-configs-template README L148-L163](https://github.com/ACCESS-NRI/model-configs-template/blob/5345e184f12a31fa536090d9830836ceb30ad60b/README.md#L148-L163)). CICE, for
    one, tests changes that are not bit-for-bit statistically, on the ice thickness of five-year runs
    ([ug_testing.rst L862-L884](https://github.com/ACCESS-NRI/CICE/blob/CICE6.6.3-1/doc/source/user_guide/ug_testing.rst#L862-L884)).
-   A person proposes the change upstream (`AGENTS.md`).
+   A person proposes the change upstream ([AGENTS.md](../../AGENTS.md)).
 
 ## Open questions
 
