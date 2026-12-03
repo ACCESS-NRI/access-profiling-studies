@@ -34,14 +34,20 @@ cannot read is a gap to report there.
 access-profiling records the versions of the experiments it generates, not of those it adds (as of v0.3), so
 read them from the runs:
 
-- For a payu run, the control's repository and commit: `git -C <run> remote get-url origin`,
-  `git -C <run> describe --tags --exact-match` for a tag, else `git -C <run> rev-parse HEAD`, and
-  `git -C <run> status --porcelain` for changes that were never committed. The model version is the module
-  that its `config.yaml` loads.
+- For a payu run, the repository of its control directory (`git -C <run> remote get-url origin`) and the
+  commit it started from. payu's run log, on by default, commits the changed configuration files as
+  "<date>: Run <n>" as each run starts, though not all of them: MOM6's `MOM_input`, for one, is left out
+  ([study design](../../knowledge-base/methodology/study-design.md#studies-of-existing-runs)). In
+  `git -C <run> log`, the run started from the last such commit, or from the newest commit before its start if
+  there is none. A change still uncommitted (`git -C <run> status --porcelain`) came after it, unless the run
+  log was off (`runlog` in `config.yaml`) or the file is one it leaves out: then ask the person.
+- Write the configuration as the newest commit of that history that the upstream repository holds, as a tag
+  where it is one (`git -C <run> describe --tags --exact-match <commit>`), with a `note:` of what the run's own
+  commits, or the uncommitted changes it ran with, change from it. The model version is the module that the
+  run's `config.yaml` loads.
 - For a Rose suite, the suite and its revision, and the UM version the suite states.
-- Write them as `obtained_with` ([Versions](../../knowledge-base/README.md#versions)). Uncommitted changes
-  go in a `note:` of that entry. Ask the person only for what the runs do not say, and write `unknown` for
-  what nobody knows.
+- Write them as `obtained_with` ([Versions](../../knowledge-base/README.md#versions)). Ask the person only for
+  what the runs do not say, and write `unknown` for what nobody knows.
 
 ## 4. The notebook
 

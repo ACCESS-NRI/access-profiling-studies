@@ -144,6 +144,18 @@ They are runs of one application, of the same period with the same start and len
 the working directory, with no symbolic links (same page, L10-L18 and L65-L74). A person's runs are packaged as
 a study with the `package-runs` task guide.
 
+Their versions are read from the runs. payu keeps a run log, on by default: when a run starts, before the model
+runs, it commits whichever of `config.yaml`, the configuration files its model driver lists and the manifests have
+changed, as "<date>: Run <n>" (payu 1.4.0,
+[runlog.py L34-L76](https://github.com/payu-org/payu/blob/1.4.0/payu/runlog.py#L34-L76);
+[experiment.py L734-L736](https://github.com/payu-org/payu/blob/1.4.0/payu/experiment.py#L734-L736);
+[git_utils.py L130-L150](https://github.com/payu-org/payu/blob/1.4.0/payu/git_utils.py#L130-L150)). The
+configuration a run started from is thus in the history of its control directory, and a change to one of those
+files that is still uncommitted was made after the last run began. For ACCESS-OM3, the driver lists `drv_in`,
+`fd.yaml`, `nuopc.runconfig` and `nuopc.runseq`, and the files of the components it runs, such as `input.nml` and
+`diag_table` for MOM6 and `ice_in` for CICE6, but not `MOM_input` or `MOM_override`, which the run log does not
+record ([cesm_cmeps.py L43-L82, L92-L132](https://github.com/payu-org/payu/blob/1.4.0/payu/models/cesm_cmeps.py#L43-L132)).
+
 ## Open questions
 
 - How long a run each configuration needs for representative timings: no source here compares run lengths of
