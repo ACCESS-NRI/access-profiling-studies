@@ -76,11 +76,17 @@ None yet.
 
 ### Findings: ACCESS-OM3
 
-None yet.
+- [CICE6 scales worse than MOM6 in ACCESS-OM3](findings/om3-cice6-scales-worse-than-mom6.md): In three ACCESS-OM3 configurations on Sapphire Rapids, CICE6 scales worse than MOM6, and the studies call it a limit to the scaling of the model. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@29ccf118e5bd (dev-MC_25km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling, load-balance
+- [ACCESS-OM3 at 100 km falls below 60% efficiency at 4 nodes](findings/om3-mc-100km-scaling.md): ACCESS-OM3 MC_100km_jra_ryf on Sapphire Rapids falls below 60% parallel efficiency at 4 nodes; its production runs use 3 nodes, at about 60%. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
+- [ACCESS-OM3 at 25 km drops to about 80% efficiency at 4 nodes](findings/om3-mc-25km-scaling.md): ACCESS-OM3 MC_25km_jra_ryf on Sapphire Rapids drops to about 80% efficiency at 4 nodes and below 60% at 32; production runs use 26 nodes, at about 60%. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@29ccf118e5bd (dev-MC_25km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
+- [ACCESS-OM3 at 100 km with waves falls below 80% efficiency at 2 nodes](findings/om3-mcw-100km-scaling.md): ACCESS-OM3 MCW_100km_era_iaf (with WW3) on Sapphire Rapids falls below 80% efficiency at 2 nodes, its production size, at about 75%. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, MOM6, CICE6, WW3, gadi-sapphire-rapids, scaling
+- [More shared cores with CICE6's roundrobin cut ACCESS-OM3 MCW 100 km's time by a fifth at 1800 s coupling](findings/om3-mcw-100km-shared-ranks-roundrobin.md): At a 1800 s coupling step on 208 cores, ACCESS-OM3 MCW_100km_era_iaf ran 21% faster with 56 shared ranks and CICE6 roundrobin than with 24 and cartesian. (draft, medium confidence, 2026-10-23) · versions: ACCESS-NRI/access-om3-configs@393901eb18cc (dev-MCW_100km_era_iaf), access-om3/2026.05.004 · applies to: ACCESS-OM3, CICE6, CMEPS, MOM6, WW3, gadi-sapphire-rapids, load-balance, layout, decomposition, coupling
+- [WW3 scales well only up to 2 nodes in ACCESS-OM3 MCW_100km_era_iaf](findings/om3-mcw-100km-ww3-scaling.md): In ACCESS-OM3 MCW_100km_era_iaf on Sapphire Rapids, WW3 scales well only up to 2 nodes of the whole model; beyond, its time falls much less. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, WW3, gadi-sapphire-rapids, scaling
+- [The box rearranger speeds up the mediator's restart writes in ACCESS-OM3](findings/om3-mediator-restarts-box-rearranger.md): In ACCESS-OM3, PIO's box rearranger writes the mediator's restarts far faster than subset, 583 s to 33 s at 8 km and about 60 s to 6 s at 25 km. (draft, medium confidence, 2026-11-26) · versions: ACCESS-NRI/access-om3-configs@6c256c313762 (dev-MC_8km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@b15101f9d16b (dev-MC_25km_jra_iaf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@27f2bbb9ef79 (dev-MC_8km_jra_ryf), access-om3/pr264-25; ACCESS-NRI/access-om3-configs@37fefcd3271a (dev-MC_25km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, CMEPS, PIO, gadi-sapphire-rapids, io
 
 ### Findings: ACCESS-rOM3
 
-None yet.
+- [ACCESS-rOM3 Pan-Antarctic 4 km scales almost linearly up to 24 nodes](findings/rom3-panan4km-scaling.md): ACCESS-rOM3 Pan-Antarctic 4 km scales almost linearly from 5 to 24 Sapphire Rapids nodes, to about 70% at 60; production runs use 48 nodes, at about 80%. (draft, medium confidence, 2026-10-06) · versions: claireyung/access-om3-configs@b4372bea8f61 (access-rom3-panan4km-iceshelf), access-om3/pr189-19 · applies to: ACCESS-rOM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-ESM1.5
 
@@ -88,11 +94,12 @@ None yet.
 
 ### Findings: ACCESS-ESM1.6
 
-None yet.
+- [ACCESS-ESM1.6 piControl-2.0 scales near-ideally up to 5 nodes](findings/esm1.6-picontrol-scaling.md): ACCESS-ESM1.6 piControl-2.0 scales near-ideally up to 5 Sapphire Rapids nodes, at above 90% efficiency; beyond 5 nodes its speedup plateaus. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-esm1.6-configs@release-piControl-2.0, access-esm1p6/pr221-2 · applies to: ACCESS-ESM1.6, UM, MOM5, CICE5, OASIS3-MCT, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-AM3
 
-None yet.
+- [The release notes of ACCESS-AM3 n96e-3.0 state 4 model years per day](findings/am3-n96e-release-performance.md): The release notes of ACCESS-AM3 n96e-3.0 state its default performance as 4 model years per day of wall time, at 15.6 kSU per model year. (draft, low confidence, 2026-08-28) · versions: ACCESS-NRI/access-am3-configs@release-n96e-3.0, UM v13.8, JULES vn7.8 · applies to: ACCESS-AM3, UM, gadi-cascade-lake, cost
+- [ACCESS-AM3 n96e-3.0 loses efficiency steadily with cores](findings/am3-n96e-scaling.md): ACCESS-AM3 n96e-3.0 on Cascade Lake loses efficiency steadily, from about 98% at 48 cores to 40% at 1152; its production 576 cores run at about 66%. (draft, medium confidence, 2026-09-09) · versions: ACCESS-NRI/access-am3-configs@release-n96e-3.0, UM v13.8, JULES vn7.8 · applies to: ACCESS-AM3, UM, gadi-cascade-lake, scaling
 
 ### Findings: ACCESS-rAM3
 
