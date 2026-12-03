@@ -42,7 +42,8 @@ known about the performance of those models. It has two parts:
   step you skipped.
 
 A cloud sandbox cannot reach Gadi. There, studies can be designed, and analysed from their committed notebooks,
-but not run.
+but not run. access-profiling installs there too (`pip install git+https://github.com/ACCESS-NRI/access-profiling`):
+a notebook's calls come from its guide and its documentation, never from memory.
 
 ## Repository layout
 
