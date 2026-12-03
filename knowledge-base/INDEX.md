@@ -76,7 +76,7 @@ None yet.
 
 ### Findings: ACCESS-OM3
 
-None yet.
+- [The box rearranger speeds up the mediator's restart writes in ACCESS-OM3](findings/om3-mediator-restarts-box-rearranger.md): In ACCESS-OM3, PIO's box rearranger writes the mediator's restarts far faster than subset, 583 s to 33 s at 8 km and about 60 s to 6 s at 25 km. (draft, medium confidence, 2026-11-26) · versions: ACCESS-NRI/access-om3-configs@27f2bbb9ef79 (dev-MC_8km_jra_ryf), access-om3/pr264-25; ACCESS-NRI/access-om3-configs@37fefcd3271a (dev-MC_25km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, CMEPS, PIO, gadi-sapphire-rapids, io
 
 ### Findings: ACCESS-rOM3
 
