@@ -468,20 +468,28 @@ def check_notebooks(kb: KnowledgeBase, problems: Problems) -> None:
 
 
 def check_pins(kb: KnowledgeBase, page: Page, problems: Problems) -> None:
-    """Checks that a finding that is not outdated is pinned to the current revision of each study it cites."""
+    """Checks that a finding that is not outdated is pinned to the current revision of each study it cites.
+
+    While a study's revision is under way (`progress: running`), its findings wait for it, so that the study and
+    each finding can be committed on their own.
+    """
     if page.kind != "findings" or page.meta.get("status") == "outdated":
         return
     for entry in page.evidence:
         match = PIN.fullmatch(entry) if isinstance(entry, str) else None
         if not match or match.group(1) not in kb.pages:
             continue
-        current = kb.pages[match.group(1)].meta.get("revision")
+        study = kb.pages[match.group(1)]
+        if study.meta.get("progress") == "running":
+            continue
+        current = study.meta.get("revision")
         if current != match.group(2):
             problems.add(
                 page.path,
                 f"it is pinned to {match.group(1)}@{match.group(2)}, but that study is now at revision {current}. "
                 "Check the finding against the new revision, then pin it again (adding the new versions to "
-                "`obtained_with`), supersede it, or set `status: outdated`.",
+                "`obtained_with`), supersede it, or set `status: outdated`. While its findings are checked, the "
+                "study can stay at `progress: running`.",
             )
 
 

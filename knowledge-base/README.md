@@ -152,7 +152,7 @@ pages must follow them.
   versions they were obtained with.
 - **A revised notebook updates its study page in place.** The new revision goes on top, with its
   `obtained_with`, its date and its results. The earlier revisions move under "Revisions", each with its
-  versions, its permalink and one line of results.
+  versions, its permalink and one line of results, or, where a person wrote it, their text word for word.
 - **`revision` names the notebook revision that the page describes.** For a notebook in this repository,
   it is the first 12 characters of the SHA-256 of the notebook file. For a notebook elsewhere, it is the
   first 12 characters of the commit in the evidence permalink.
@@ -161,7 +161,9 @@ pages must follow them.
   Setting `progress: running`, in the same commit as the change to the notebook, suspends that check while
   the revision is under way. A finding that is not `outdated` and is pinned to an older revision fails
   until it is checked again. It is then confirmed (pinned again, with the new versions added to
-  `obtained_with`), superseded by a finding for the new versions, or marked `outdated`.
+  `obtained_with`), superseded by a finding for the new versions, or marked `outdated`. While the study is
+  `running`, its findings wait for it, so that the study and each finding are committed on their own; the
+  study is set back to `complete` once they are checked.
 - **Upstream changes are caught weekly.** `python scripts/kb.py sources` reports the external notebooks
   that changed since their pinned commit, that were removed or archived, and those with no study page yet.
 - A study is superseded only by another study, for example when an upstream notebook is archived because

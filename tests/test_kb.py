@@ -312,6 +312,16 @@ def test_stale_pin_fails_until_the_finding_is_outdated(root: Path) -> None:
     assert kb.check(root) == []
 
 
+def test_stale_pin_waits_while_the_study_is_running(root: Path) -> None:
+    old = revision_of(root)
+    write(root / "ACCESS-OM3" / "scaling.ipynb", NOTEBOOK.replace("[]", '[{"cell_type": "markdown"}]'))
+    edit(root, "studies/ACCESS-OM3/scaling.md", f"revision: {old}", f"revision: {revision_of(root)}")
+    edit(root, "studies/ACCESS-OM3/scaling.md", "progress: complete", "progress: running")
+    assert kb.check(root) == []
+    edit(root, "studies/ACCESS-OM3/scaling.md", "progress: running", "progress: complete")
+    assert f"pinned to studies/ACCESS-OM3/scaling.md@{old}" in problems(root)
+
+
 def test_missing_revision_is_given(root: Path) -> None:
     revision = revision_of(root)
     edit(root, "studies/ACCESS-OM3/scaling.md", f"revision: {revision}\n", "")

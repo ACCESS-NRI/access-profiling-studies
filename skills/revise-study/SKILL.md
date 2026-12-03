@@ -17,11 +17,18 @@ so ([Studies and their revisions](../../knowledge-base/README.md#studies-and-the
 3. **Analyse** the new results with [analyse-study](../analyse-study/SKILL.md).
 4. **Update the page in place.** The new revision goes on top: its `obtained_with`, its `date`, its results
    and its summary. The earlier revision moves under "Revisions", with its versions, the permalink of the
-   notebook at the commit before the change, and one line of results. Set `progress: complete` and the
-   `revision` that `python scripts/kb.py check` prints. Commit the notebook and the page together.
-5. **Check every finding pinned to the earlier revision.** `python scripts/kb.py check` lists them. For each,
-   in a commit of its own, either confirm it (pin the new revision, and add the new versions to its
-   `obtained_with`), supersede it with a finding for the new versions, or set `status: outdated`.
+   notebook at the commit before the change, and one line of results. Where a person wrote the page, their
+   text for the earlier revision moves there word for word instead. Set `revision` to the first 12
+   characters of the notebook's SHA-256 (`sha256sum <notebook> | cut -c1-12`). Keep `progress: running`
+   until step 5 is done, or set `progress: complete` now if no finding is pinned to the study. Commit the
+   notebook and the page together.
+5. **Check every finding pinned to the earlier revision**:
+   `grep -rl "studies/<Model>/<study>.md@<earlier revision>" knowledge-base/findings`. For each, in a commit of
+   its own, either confirm it (pin the new revision, and add the new versions to its `obtained_with`), supersede
+   it with a finding for the new versions, or set `status: outdated`. Confirm a finding only if its words still
+   hold for the new revision: one that quotes the earlier results is superseded. Then set `progress: complete`,
+   in a commit of its own. While the study is `running`, the check does not hold its findings to the new
+   revision; once it is `complete`, it does.
 6. **Check the "As of" facts** that the study supports on the pages of its model and components.
 7. Run `python scripts/kb.py index` and `python scripts/kb.py check`.
 
@@ -30,7 +37,8 @@ so ([Studies and their revisions](../../knowledge-base/README.md#studies-and-the
 `python scripts/kb.py sources` lists what changed upstream since each page was written. Nothing is re-run:
 
 - **A notebook that changed**: read it at the new commit, and update the page as in step 4, with the new
-  permalink in `evidence` and the first 12 characters of its commit as `revision`. Then steps 5 to 7.
+  permalink in `evidence`, the first 12 characters of its commit as `revision`, and `progress: running` while
+  its findings are checked. Then steps 5 to 7.
 - **A notebook that was archived or removed**: when a new notebook replaced it, write a page for the new one,
   and set `superseded_by` and `status: outdated` on the old page. Its findings are superseded or outdated, as
   in step 5. A page is never deleted.
