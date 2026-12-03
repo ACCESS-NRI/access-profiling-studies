@@ -158,7 +158,7 @@ See [domain decomposition](../optimisation/domain-decomposition.md) and [MOM6](.
 
 ## Findings
 
-See [ACCESS-OM3 findings](../INDEX.md#findings-access-om3), drawn from the studies above.
+See [ACCESS-OM3 findings](../INDEX.md#findings-access-om3).
 
 ## Open questions
 
