@@ -97,7 +97,7 @@ None yet.
 
 ### Findings: ACCESS-AM3
 
-None yet.
+- [ACCESS-AM3 n96e-3.0 loses efficiency steadily with cores](findings/am3-n96e-scaling.md): ACCESS-AM3 n96e-3.0 on Cascade Lake loses efficiency steadily, from about 98% at 48 cores to 40% at 1152; its production 576 cores run at about 66%. (draft, medium confidence, 2026-09-09) · versions: ACCESS-NRI/access-am3-configs@release-n96e-3.0, UM v13.8, JULES vn7.8 · applies to: ACCESS-AM3, UM, gadi-cascade-lake, scaling
 
 ### Findings: ACCESS-rAM3
 
