@@ -76,6 +76,7 @@ None yet.
 
 ### Findings: ACCESS-OM3
 
+- [CICE6 scales worse than MOM6 in ACCESS-OM3](findings/om3-cice6-scales-worse-than-mom6.md): In three ACCESS-OM3 configurations on Sapphire Rapids, CICE6 scales worse than MOM6, and the studies call it a limit to the scaling of the model. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@29ccf118e5bd (dev-MC_25km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling, load-balance
 - [The box rearranger speeds up the mediator's restart writes in ACCESS-OM3](findings/om3-mediator-restarts-box-rearranger.md): In ACCESS-OM3, PIO's box rearranger writes the mediator's restarts far faster than subset, 583 s to 33 s at 8 km and about 60 s to 6 s at 25 km. (medium confidence, 2026-11-26) · versions: ACCESS-NRI/access-om3-configs@27f2bbb9ef79 (dev-MC_8km_jra_ryf), access-om3/pr264-25; ACCESS-NRI/access-om3-configs@37fefcd3271a (dev-MC_25km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, CMEPS, PIO, gadi-sapphire-rapids, io
 
 ### Findings: ACCESS-rOM3
