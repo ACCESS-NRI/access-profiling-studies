@@ -53,6 +53,7 @@ obtained_with:
   - configuration: ACCESS-NRI/access-om3-configs@release-MC_25km_jra_ryf-2.0   # owner/repo@tag, else owner/repo@commit
     branch: dev-MC_25km_jra_ryf        # only when the configuration is a commit of an untagged branch
     model_version: access-om3/2025.08.001   # the module its config.yaml loads; for a UM suite, the UM version
+    note: blocks of 15 by 9 in ice_in, a change that was not committed   # optional: what the versions do not say
 ```
 
 - A payu configuration loads its model through the `modules` of its `config.yaml`, so its tag or commit
@@ -81,7 +82,7 @@ evidence:
   - https://github.com/ACCESS-NRI/access-om3-configs/commit/0123456789abcdef   # a permalink to a commit or tag
   - ACCESS-OM3/some-study.ipynb   # a path in this repository
   - person: OM3 developer   # a person: their name, with their agreement, or else their role or meeting
-    date: 2026-11-30
+    date: 2026-11-30   # the day they gave it; when their runs or experience date from goes in how
     how: experience with the 25 km configuration   # e.g. ran the packaged runs, experience, a meeting
 ```
 

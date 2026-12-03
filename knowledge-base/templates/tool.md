@@ -27,3 +27,7 @@ tags: []
 ## Versions
 
 <!-- How to find the version a study ran with, and what changed between versions that matters to studies. -->
+
+## Open questions
+
+<!-- What is not known or not verified yet, each a candidate study. -->

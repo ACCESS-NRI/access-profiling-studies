@@ -47,3 +47,7 @@ evidence:
 ## Caveats
 
 <!-- What the claim does not show, and what could change it, such as another version. -->
+
+## Open questions
+
+<!-- What is not known or not verified yet, each a candidate study. -->

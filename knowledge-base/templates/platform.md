@@ -27,3 +27,7 @@ platforms: [<node-type>]
 
 <!-- How jobs are charged, in words: what a job pays for, and how that shapes a layout. Rates belong to the
      operator's documentation, and costs are computed by access-profiling. -->
+
+## Open questions
+
+<!-- What is not known or not verified yet, each a candidate study. -->
