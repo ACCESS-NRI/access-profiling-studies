@@ -62,6 +62,15 @@ As of ESMF `v8.9.1`:
   [Trace_usage.tex L331-L387](https://github.com/esmf-org/esmf/blob/v8.9.1/src/Infrastructure/Trace/doc/Trace_usage.tex#L331-L387)).
   [esmf-trace](esmf-trace.md) reads these traces.
 
+The development branches of access-om3-configs have turned the summary on since November 2026, through
+`ESMF_RUNTIME_PROFILE: "ON"` and `ESMF_RUNTIME_PROFILE_OUTPUT: "SUMMARY"` in the `env` of `config.yaml`, as it "has
+negligible overhead and produces a single summary file per run"
+([1907](https://github.com/ACCESS-NRI/access-om3-configs/issues/1907)). For example, `dev-MC_25km_jra_ryf` at
+[f05e442](https://github.com/ACCESS-NRI/access-om3-configs/blob/f05e4424931e949c24a67f2b5c821f042f1b7981/config.yaml#L84-L85)
+(2026-11-10) and `dev-MCW_100km_era_iaf` at
+[e0bd280](https://github.com/ACCESS-NRI/access-om3-configs/blob/e0bd28050c8bf19670c7a6e694e7da05004680e2/config.yaml#L81-L82)
+(2026-11-19). The issue measures no overhead.
+
 [access-profiling](access-profiling.md) `v0.3` reads the summary in its ACCESS-OM3 application only
 ([om3.py L82](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/models/om3.py#L82),
 [L230](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/models/om3.py#L230)),
@@ -78,7 +87,8 @@ which also runs the ACCESS-rOM3 configurations
 - `ESMFSummaryProfilingParser` reads the eight columns as `pets`, `pes`, `count`, `tavg`, `tmin`, `pemin`, `tmax`
   and `pemax`, so its `tavg` is ESMF's `Mean`. It skips a line whose columns are not all numbers, so a region whose
   `Count` is `MULTIPLE` is left out
-  ([esmf_parser.py L115-L133](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L115-L133)).
+  ([esmf_parser.py L115-L133](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L115-L133);
+  reported, with the merge below, as [access-profiling issue 137](https://github.com/ACCESS-NRI/access-profiling/issues/137)).
 - By default it merges a region found in several places of the tree: "The counts are added, the mean times are
   averaged using the counts as weights, and the smallest minimum and the largest maximum are kept";
   `hierarchical=True` keeps the tree

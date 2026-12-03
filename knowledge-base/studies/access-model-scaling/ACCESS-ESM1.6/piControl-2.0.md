@@ -111,16 +111,18 @@ from this study are listed under [ACCESS-ESM1.6 findings](../../../INDEX.md#find
 
 ## Open questions
 
-- Why the runs load `access-esm1p6/pr221-2` rather than the release's module is not stated. ACCESS-NRI names the
-  k-th prerelease build of pull request N of a model's deployment repository `<model>/pr<N>-<k>`
-  ([create_a_prerelease.md L198-L203](https://github.com/ACCESS-Hive/access-hive.github.io/blob/2bbd76124253956c880e2f7e3c300ed911bc6b74/docs/models/build_a_model/create_a_prerelease.md?plain=1#L198-L203)),
-  so the module is a build of ACCESS-NRI/ACCESS-ESM1.6 pull request 221. Its one commit, at its head
-  [`61013e9`](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/commit/61013e921c1c3c566dff05655aba6823e62c8878),
-  "Add the latest commit on the CICE5 branch; does not need the params at compile-time any more", builds CICE5
-  without the grid and block sizes that `access-esm1p6/2026.04.002` compiles in
+- Why the runs load `access-esm1p6/pr221-2` rather than the release's module is not stated. The module was
+  deployed on 2026-08-25 from
+  [`61013e9`](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/commit/61013e921c1c3c566dff05655aba6823e62c8878), the head
+  of ACCESS-NRI/ACCESS-ESM1.6 pull request 221
+  ([comment](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/pull/221#issuecomment-5403931343)), "Deploying for testing
+  (ie bitwise repro) the CICE5 runtime params feature" ([221](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/pull/221)):
+  "namelist only (i.e., at runtime) specifications for `ncpu`, `n[xy]glob`, and `max_blocks`"
+  ([220](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/issues/220)). It builds CICE5 without the grid and block sizes
+  that `access-esm1p6/2026.04.002` compiles in, `nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`
   ([spack.yaml L30-L32](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/61013e921c1c3c566dff05655aba6823e62c8878/spack.yaml#L30-L32);
-  [L30-L33](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/2026.04.002/spack.yaml#L30-L33)). Which push the
-  second build was made from is not recorded in a source read.
+  [L30-L33](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/2026.04.002/spack.yaml#L30-L33)), while the study's
+  fastest layouts give CICE5 4 to 15 cores. The pull request is still open, unmerged.
 - What limits the scaling beyond 5 nodes: the first revision blamed I/O, the current one the serial fraction and
   the communication between components. Neither shows timers that measure it.
 - Run-to-run variability is not measured (one run per layout; see
