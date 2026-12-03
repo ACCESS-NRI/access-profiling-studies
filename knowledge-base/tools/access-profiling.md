@@ -63,7 +63,8 @@ As of `v0.3` (commit `4c23f5e`, 2026-12-02):
   The study file keeps a history of calls, each with its time, the access-profiling version, the manager and the
   application. Only a call that generated experiments also records the control and the control options; an
   experiment added or deleted records none
-  ([manager.py L461-L487](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/manager.py#L461-L487)).
+  ([manager.py L461-L487](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/manager.py#L461-L487);
+  reported as [issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138)).
   A git control records its repository and its start point as given, "a tag, a branch or a commit"
   ([control.py L83-L84](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/control.py#L83-L84),
   [L121-L122](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/control.py#L121-L122)),

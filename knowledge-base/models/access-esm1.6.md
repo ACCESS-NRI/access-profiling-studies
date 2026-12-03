@@ -117,5 +117,5 @@ See [ACCESS-ESM1.6 findings](../INDEX.md#findings-access-esm16).
 
 - Which module provides `cice_access.exe`, the runtime-grid CICE5 that access-profiling's layouts run, is not stated
   in access-profiling v0.3. The release's build compiles CICE5 for its grid and blocks, and the scaling study loads
-  `access-esm1p6/pr221-2` without saying why (see its page).
+  `access-esm1p6/pr221-2`, a test build of a CICE5 that takes them at run time, without saying why (see its page).
 - What limits the scaling beyond 5 nodes is not measured: the study shows only whole-model times.

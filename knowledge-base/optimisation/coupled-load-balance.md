@@ -51,7 +51,17 @@ On `dev-MC_25km_jra_ryf`, a mask table from "the updated masktable generation wo
   runoff and atmosphere phases, "to improve overall performance without changing answers"
   ([e423edf](https://github.com/ACCESS-NRI/access-om3-configs/commit/e423edf34431346e9d663dd4ebe8fe7afef6b058),
   2025-05-23; [99f627e](https://github.com/ACCESS-NRI/access-om3-configs/commit/99f627ee5e5a7bfcf8bc2f86be56a2593a36e227),
-  2025-06-05; both with `access-om3/2025.05.001`). The 25 km release has this order
+  2025-06-05; both with `access-om3/2025.05.001`). They make the same changes as pull requests 577 and 590 to
+  `dev-MC_100km_jra_ryf`, which loaded `access-om3/2025.01.2` at the head of 577
+  ([config.yaml L49](https://github.com/ACCESS-NRI/access-om3-configs/blob/b7e4ab53b7bac8dccb905815725a28469869aed2/config.yaml#L49)).
+  Both were made for issue 575: the sequence "is inherited from CESM but it doesn't fully exploit opportunities for
+  concurrent execution across components in our configuration"
+  ([575](https://github.com/ACCESS-NRI/access-om3-configs/issues/575)). With 577, the ocean starts "as soon as it
+  receives fluxes instead of waiting for the ice and rof to finish", and "The `MED->OCN RunPhase1` (ie, the sequential
+  phase) is reduced by ~13%, leading to an overall reduction of around 5% in the total run phase time"
+  ([577](https://github.com/ACCESS-NRI/access-om3-configs/pull/577)). It does not say which configuration that test
+  ran, nor how often; 590 gives no timings ([590](https://github.com/ACCESS-NRI/access-om3-configs/pull/590)).
+  The message of `e423edf` cites 570, a pull request about restart reproducibility. The 25 km release has this order
   ([nuopc.runseq L9-L27](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runseq#L9-L27)).
   The mediator's history and restart phases come at the end of each step, before `med_phases_profile`, on the shared
   ranks ([L30-L32](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runseq#L30-L32); see [I/O](io.md)).
@@ -68,6 +78,13 @@ On `dev-MC_25km_jra_ryf`, a mask table from "the updated masktable generation wo
   MOM6 and CICE6 rather than MOM6 iteself" ([5906/19](https://forum.access-hive.org.au/t/5906/19), 2026-09-09). Earlier
   minutes note "ongoing work to enable more concurrency between the coupler/mediator and major components"
   ([5906/7](https://forum.access-hive.org.au/t/5906/7)).
+- At MCW 100 km, after the move to MOM6 `DT=3600 s` and WW3 `dtmax=1800 s`, an ESMF trace of a year on 2 nodes
+  (24 shared, 96 MOM6 and 88 WW3 ranks) found MOM6 idle for about 419 ms and WW3 for about 251 ms "before the shared
+  CICE6/DATM/MED path completes"; on 3 nodes (48, 144 and 120), WW3 for about 6 ms and MOM6 for 332 ms
+  ([1381](https://github.com/ACCESS-NRI/access-om3-configs/issues/1381#issuecomment-5249717815), 2026-08-11). The
+  comment does not state the commit or the module of the runs. `dev-MCW_100km_era_iaf` took the 2-node layout in
+  [691ff4d](https://github.com/ACCESS-NRI/access-om3-configs/commit/691ff4da6cd043a22afe40428671514e4fd6c0a9)
+  (2026-08-14, `access-om3/2026.05.003`).
 
 **ACCESS-OM2** runs YATM, MOM5 and CICE5 as separate executables ([MPMD](../glossary.md#mpmd)), each with the
 `ncpus` of its submodel in `config.yaml`. As of the `-4.1` releases (`access-om2/2026.08.001`): 1, 216 and 24 cores at
@@ -94,9 +111,10 @@ has no cores of its own. As of `release-piControl-2.1` (`access-esm1p6/2026.04.0
 
 ## Open questions
 
-- Which side of each ACCESS-OM3 coupling step waits, and for how long, at the production layouts: an ESMF trace
-  ([esmf-trace](../tools/esmf-trace.md)) would show it; the studies' per-component times do not.
-- What the run-sequence changes `e423edf` and `99f627e` saved, with versions (issue 570 could not be read).
+- Which side of each ACCESS-OM3 coupling step waits, and for how long, at the production layouts of 25 km and 8 km:
+  an ESMF trace ([esmf-trace](../tools/esmf-trace.md)) would show it; the studies' per-component times do not.
+- What the run-sequence changes `e423edf` and `99f627e` saved at 25 km: pull request 577 gives about 5% of the run
+  phase without its configuration or repeats, and 590 no timings.
 - Whether OpenMP threads in CICE6 would shorten the shared ranks' part of the step ([threading](threading.md)).
 - How much of the ESM1.6 drop-off beyond 5 nodes is serial work and how much is coupling, as the study suggests.
 - How the ACCESS-OM2 components balance at 0.25° and 0.1°: no study has measured it.

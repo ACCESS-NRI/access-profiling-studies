@@ -35,7 +35,7 @@ data component ([package.py L49-L60](https://github.com/ACCESS-NRI/access-spack-
 - As of `access-om3/2026.05.002` and `access-om3/2026.05.004`, access3-share is at 2026.03.002, commit
   `5eaac41f7cd4ea5f6a2aa9c5639da9a490f309ce` (see [CMEPS](cmeps.md#source) for how to find it), and its CDEPS
   submodule at [`6a21caa1d2b6a47a10c77e8017045fa231f5a2ad`](https://github.com/ACCESS-NRI/CDEPS/tree/6a21caa1d2b6a47a10c77e8017045fa231f5a2ad).
-  The version in `access-om3/pr189-19` was not checked.
+  `access-om3/pr189-19` has the same access3-share (see [CMEPS](cmeps.md#source)).
 - access3-share defines `CESMCOUPLED` for all its libraries, CDEPS among them
   ([CMakeLists.txt L73-L75](https://github.com/ACCESS-NRI/access3-share/blob/5eaac41f7cd4ea5f6a2aa9c5639da9a490f309ce/CMakeLists.txt#L73-L75);
   [Access3LibInstall.cmake L16-L22](https://github.com/ACCESS-NRI/access3-share/blob/5eaac41f7cd4ea5f6a2aa9c5639da9a490f309ce/cmake/Access3LibInstall.cmake#L16-L22)).
