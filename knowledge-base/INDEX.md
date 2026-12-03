@@ -93,7 +93,7 @@ None yet.
 
 ### Findings: ACCESS-ESM1.6
 
-None yet.
+- [ACCESS-ESM1.6 piControl-2.0 scales near-ideally up to 5 nodes](findings/esm1.6-picontrol-scaling.md): ACCESS-ESM1.6 piControl-2.0 scales near-ideally up to 5 Sapphire Rapids nodes, at above 90% efficiency; beyond 5 nodes its speedup plateaus. (draft, medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-esm1.6-configs@release-piControl-2.0, access-esm1p6/pr221-2 · applies to: ACCESS-ESM1.6, UM, MOM5, CICE5, OASIS3-MCT, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-AM3
 
