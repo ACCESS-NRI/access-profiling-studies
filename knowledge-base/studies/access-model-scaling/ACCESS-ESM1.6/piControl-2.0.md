@@ -122,7 +122,13 @@ from this study are listed under [ACCESS-ESM1.6 findings](../../../INDEX.md#find
   that `access-esm1p6/2026.04.002` compiles in, `nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`
   ([spack.yaml L30-L32](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/61013e921c1c3c566dff05655aba6823e62c8878/spack.yaml#L30-L32);
   [L30-L33](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/2026.04.002/spack.yaml#L30-L33)), while the study's
-  fastest layouts give CICE5 4 to 15 cores. The pull request is still open, unmerged.
+  fastest layouts give CICE5 4 to 15 cores. The pull request is still open, unmerged. After v0.3,
+  access-profiling's `main` says that the layouts of its ACCESS-ESM1.6 preset run `cice_access.exe`, which no release
+  up to `2026.04.002` installs, and that a study of a release with layouts therefore loads a `pr221-<n>` prerelease
+  ([esm16.py L17-L31](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/models/esm16.py#L17-L31)). The study ran access-profiling 0.2,
+  whose ESM1.6 layouts also set the sea ice's `exe` to `cice_access.exe`
+  ([v0.2 access_models.py L254](https://github.com/ACCESS-NRI/access-profiling/blob/v0.2/src/access/profiling/access_models.py#L254)).
+  That would explain the module, though neither the notebook nor its repository says so.
 - What limits the scaling beyond 5 nodes: the first revision blamed I/O, the current one the serial fraction and
   the communication between components. Neither shows timers that measure it.
 - Run-to-run variability is not measured (one run per layout; see

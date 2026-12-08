@@ -35,13 +35,13 @@ Every page of the knowledge base, one line each: its title and summary; in brack
 ## Tools
 
 - [access-config-utils](tools/access-config-utils.md): access-config-utils (v0.7.1) edits ACCESS configuration files round-trip, and searches a model's parallel layouts under allocation strategies and constraints. · applies to: layout, decomposition, threading
-- [access-profiling](tools/access-profiling.md): access-profiling (v0.3) generates, runs and parses profiling studies of the ACCESS models, and computes speedup and efficiency; not SU or SYPD. · applies to: ACCESS-OM2, ACCESS-OM3, ACCESS-rOM3, ACCESS-ESM1.5, ACCESS-ESM1.6, ACCESS-AM3, ACCESS-rAM3, ACCESS-CM3, scaling, layout, timers, run-to-run-variability
+- [access-profiling](tools/access-profiling.md): access-profiling (v0.3) generates, runs and parses profiling studies of the ACCESS models, and computes speedup and efficiency; main adds SU and SYPD. · applies to: ACCESS-OM2, ACCESS-OM3, ACCESS-rOM3, ACCESS-ESM1.5, ACCESS-ESM1.6, ACCESS-AM3, ACCESS-rAM3, ACCESS-CM3, scaling, layout, timers, run-to-run-variability
 - [ESMF profiling](tools/esmf-profiling.md): ESMF's built-in profiler (v8.9.1), turned on by environment variables, times every component phase per PET; access-profiling reads its summary for ACCESS-OM3. · applies to: ACCESS-OM3, ACCESS-rOM3, ACCESS-CM3, ESMF, CMEPS, timers, coupling
 - [esmf-trace](tools/esmf-trace.md): esmf-trace (ACCESS-NRI, untagged; cited at 7e3f11c) turns ESMF's traces into per-call timeseries, summary tables and an interactive timeline of a NUOPC run. · applies to: ACCESS-OM3, ESMF, timers, coupling
 
 ## Methodology
 
-- [Metrics](methodology/metrics.md): The metrics of a profiling study, which access-profiling v0.3 gives and which it lacks, how to read each and its pitfalls. None is computed here. · applies to: scaling, cost, load-balance, timers
+- [Metrics](methodology/metrics.md): The metrics of a profiling study, which access-profiling v0.3 gives, which it lacks and which main has added since, and how to read each. None is computed here. · applies to: scaling, cost, load-balance, timers
 - [Reading timers](methodology/reading-timers.md): Which timers each ACCESS model writes and how to turn them on, and how to read their statistics over ranks, nesting, waits and the critical path. · applies to: timers, load-balance, coupling
 - [Reproducibility](methodology/reproducibility.md): What bit-for-bit means, which changes keep the answers of ACCESS models identical as far as sources say, and how model-config-tests and a study check it. · applies to: reproducibility, decomposition, compiler-flags
 - [Run-to-run variability](methodology/run-to-run-variability.md): Why the same run takes different times, how to repeat runs and reduce them, how to report and compare them, and which differences are worth acting on. · applies to: run-to-run-variability

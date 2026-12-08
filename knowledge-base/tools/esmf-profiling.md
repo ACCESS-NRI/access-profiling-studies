@@ -89,12 +89,19 @@ which also runs the ACCESS-rOM3 configurations
   `Count` is `MULTIPLE` is left out
   ([esmf_parser.py L115-L133](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L115-L133);
   reported, with the merge below, as [access-profiling issue 137](https://github.com/ACCESS-NRI/access-profiling/issues/137)).
+  After `v0.3`, `main` keeps such a region, with its count missing
+  ([access-profiling](access-profiling.md#fixed-after-v03)).
 - By default it merges a region found in several places of the tree: "The counts are added, the mean times are
   averaged using the counts as weights, and the smallest minimum and the largest maximum are kept";
   `hierarchical=True` keeps the tree
   ([log formats L109-L112](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/log-formats.md?plain=1#L109-L112)).
+  ESMF's `Mean` is a total per PET, so a weighted mean of it understates the region: 4 s over 100 calls and 8 s over
+  300 merge to 7 s, not 12 s. After `v0.3`, `main` adds the `Mean`, `count`, `tmin` and `tmax` of the occurrences
+  instead, the merged `tmin` and `tmax` being bounds on the extremes
+  ([esmf_parser.py L36-L49](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/esmf_parser.py#L36-L49)).
   A repeated region raises an error unless both occurrences have the same PETs and the same PEs, and as many PEs as
-  PETs ([esmf_parser.py L166-L204](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L166-L204)).
+  PETs ([esmf_parser.py L166-L204](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L166-L204)). `main` drops the last condition
+  ([esmf_parser.py L196-L205](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/esmf_parser.py#L196-L205)).
 - The summary covers the whole coupled model, so each `Region` of it needs its `component` before it is plotted
   against a component's cores
   ([ACCESS models L220-L222](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L220-L222)).
@@ -130,11 +137,6 @@ which also runs the ACCESS-rOM3 configurations
 
 ## Open questions
 
-- ESMF's `Mean` is a total per PET, and the flat parser merges a repeated region with a count-weighted mean of it,
-  not a sum ([esmf_parser.py L190-L194](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L190-L194)).
-  Its tests take `Mean` for the time of one call: "100 calls averaging 4 s merge with 300 calls averaging 8 s: the
-  answer is 7 s"
-  ([test_esmf_summary_parser.py L408-L415](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/tests/test_esmf_summary_parser.py#L408-L415)).
 - No source read measures how much profiling or tracing slows these models. ESMF's documentation warns that eager
   flushing of traces "may have negative performance implications"
   ([Trace_usage.tex L389-L394](https://github.com/esmf-org/esmf/blob/v8.9.1/src/Infrastructure/Trace/doc/Trace_usage.tex#L389-L394)).

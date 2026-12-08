@@ -1,5 +1,5 @@
 ---
-summary: access-profiling (v0.3) generates, runs and parses profiling studies of the ACCESS models, and computes speedup and efficiency; not SU or SYPD.
+summary: access-profiling (v0.3) generates, runs and parses profiling studies of the ACCESS models, and computes speedup and efficiency; main adds SU and SYPD.
 models: [ACCESS-OM2, ACCESS-OM3, ACCESS-rOM3, ACCESS-ESM1.5, ACCESS-ESM1.6, ACCESS-AM3, ACCESS-rAM3, ACCESS-CM3]
 tags: [scaling, layout, timers, run-to-run-variability]
 ---
@@ -49,7 +49,7 @@ As of `v0.3` (commit `4c23f5e`, 2026-12-02):
   in its list of abbreviations
   ([abbreviations.md L22](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/abbreviations.md?plain=1#L22)).
   These are gaps to report there, not numbers to compute here ([README of this knowledge base](../README.md);
-  [metrics](../methodology/metrics.md)).
+  [metrics](../methodology/metrics.md)). `main` has computed both since `v0.3` ([Fixed after `v0.3`](#fixed-after-v03)).
 - **The notebook guide.** `python -m access.profiling guide` prints `guide.md`, which ships with the package "so that
   whoever writes a notebook, a coding agent included, reads the version that matches the package installed"
   ([__main__.py L4-L8](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/__main__.py#L4-L8);
@@ -64,7 +64,8 @@ As of `v0.3` (commit `4c23f5e`, 2026-12-02):
   application. Only a call that generated experiments also records the control and the control options; an
   experiment added or deleted records none
   ([manager.py L461-L487](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/manager.py#L461-L487);
-  reported as [issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138)).
+  reported as [issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138), and fixed after `v0.3`:
+  [Fixed after `v0.3`](#fixed-after-v03)).
   A git control records its repository and its start point as given, "a tag, a branch or a commit"
   ([control.py L83-L84](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/control.py#L83-L84),
   [L121-L122](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/control.py#L121-L122)),
@@ -74,6 +75,51 @@ As of `v0.3` (commit `4c23f5e`, 2026-12-02):
   each Rose suite runs once
   ([cylc-rose-suites.md L20-L21](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/cylc-rose-suites.md?plain=1#L20-L21)).
   See [run-to-run variability](../methodology/run-to-run-variability.md).
+
+## Fixed after `v0.3`
+
+The five gaps reported from this knowledge base on 2026-12-03 were fixed on `main` after `v0.3`, by the pull
+requests below. As of 2026-12-08, `main` is at `1a9260b` and no release holds them. This repository's
+`requirements.txt` installs access-profiling from `main`, so an environment set up since has them, and a notebook's
+`show_versions()` says which version it ran. Each fix was checked at `1a9260b`, where the 1838 tests of
+access-profiling pass. The rest of this page describes `v0.3`.
+
+- **Cost in SU and model years per day** ([issue 136](https://github.com/ACCESS-NRI/access-profiling/issues/136); pull request 141, merged 2026-12-07).
+  `nci.with_cost(results, queue, job=...)` adds the cost of each experiment's job in SU, and per model year, and
+  `model_years.with_model_years_per_day(results, job=...)` its model years per day. Both take the `tmax` of a region
+  that the study names as the job, such as Payu's `payu_total_duration_seconds`
+  ([nci.py L4-L16](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/nci.py#L4-L16);
+  [model_years.py L3-L10](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/model_years.py#L3-L10);
+  [scaling-studies.md L170-L181](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/documentation/docs/pages/user-guide/scaling-studies.md?plain=1#L170-L181)).
+  Its rates are those of NCI's
+  [Queue Limits and Charge Rates](https://opus.nci.org.au/spaces/Help/pages/236881198/Queue+Limits) for Gadi's
+  CPU queues, 2 SU per CPU-hour for `normal` and `normalsr`, and match that page on 2026-12-08
+  ([nci.py L42-L56](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/nci.py#L42-L56)). It charges for the CPUs alone: a job that asked for
+  more memory than its CPUs' share of a node is charged more by NCI ([Gadi](../platforms/gadi.md#charging)).
+- **ESMF's summary** ([issue 137](https://github.com/ACCESS-NRI/access-profiling/issues/137); pull request 144, merged 2026-12-06). A region whose `Count` is
+  `MULTIPLE` is kept, with its count missing, and the flat format merges a repeated region by adding its `Mean`,
+  `count`, `tmin` and `tmax`. The issue's example now gives 12 s, not 7 s. The merged `tmin` and `tmax` are bounds
+  on the region's extremes, not the extremes
+  ([esmf_parser.py L36-L49, L195-L205](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/esmf_parser.py#L36-L205)). See
+  [ESMF profiling](esmf-profiling.md).
+- **The versions of added runs** ([issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138); pull request 143, merged 2026-12-06). For each Payu run
+  it adds, `add_experiment_from_directory` records the repository, the commit the run started from (`payu_run_id`,
+  from Payu's run log), the `modules` and the Payu version, read from the job file of the run's latest attempt.
+  Each is null where that file has none, so a run whose run log was off records no commit
+  ([payu_manager.py L1088-L1126](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/payu_manager.py#L1088-L1126)). For a Rose suite,
+  `add_rose_experiment` records the suite's `log/rose-suite-run.version`: its revision, and whether it had
+  uncommitted changes ([cylc_manager.py L933-L955](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/cylc_manager.py#L933-L955)).
+- **CICE5's timers** ([issue 139](https://github.com/ACCESS-NRI/access-profiling/issues/139); pull request 142, merged 2026-12-04). The parser reads a timer whose
+  name holds a space or punctuation, such as `Cat Conv`, and refuses a `Timer` line it cannot read
+  ([cice5_parser.py L64-L84](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/cice5_parser.py#L64-L84)).
+- **ACCESS-ESM1.6's sea ice** ([issue 140](https://github.com/ACCESS-NRI/access-profiling/issues/140); pull request 168, merged 2026-12-08). This fixed the
+  documentation, not the preset: its layouts still run `cice_access.exe`. It now says that no release up to
+  `access-esm1p6/2026.04.002` installs it, so a run with a layout stops before the model starts, and that a study
+  of a release with layouts loads a prerelease of ACCESS-ESM1.6 pull request 221, `access-esm1p6/pr221-<n>`, which
+  does ([esm16.py L17-L31](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/models/esm16.py#L17-L31)). Its tutorial loads
+  `access-esm1p6/pr221-2`
+  ([experiments.md L35-L41](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/documentation/docs/pages/user-guide/experiments.md?plain=1#L35-L41)). See
+  [ACCESS-ESM1.6](../models/access-esm1.6.md).
 
 ## Use it for
 
