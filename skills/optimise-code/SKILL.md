@@ -11,7 +11,7 @@ effect is measured like any other study.
 ## 1. Evidence first
 
 - Find what the knowledge base knows of the component: its page in
-  `knowledge-base/components/`, the findings under its model in
+  [components/](../../knowledge-base/components/), the findings under its model in
   [INDEX.md](../../knowledge-base/INDEX.md), and the studies they pin, preferring those obtained with the
   versions at hand.
 - Without a profile of the versions at hand that shows where the time goes, get one first, with
@@ -26,19 +26,19 @@ add the clones as working directories (in Claude Code, `--add-dir`).
 ## 3. The order of the work
 
 Try, in this order: avoiding work that is not needed, then communication, then memory access, then
-vectorisation, and compiler flags last. The pages of `knowledge-base/optimisation/` cover
+vectorisation, and compiler flags last. The pages of [optimisation/](../../knowledge-base/optimisation/) cover
 each kind, with what is known of it in ACCESS models.
 
 ## 4. Keep the answers
 
 A change keeps the answers bit-for-bit, checked with model-config-tests, or its change of answers is
 documented and agreed with the people who maintain the component
-(`knowledge-base/methodology/reproducibility.md`).
+([reproducibility](../../knowledge-base/methodology/reproducibility.md)).
 
 ## 5. Measure
 
 Compare the build before and after on the same configuration, with repeated runs
-(`knowledge-base/methodology/run-to-run-variability.md`): a study of
+([run-to-run variability](../../knowledge-base/methodology/run-to-run-variability.md)): a study of
 experiments run some other way, written with [package-runs](../package-runs/SKILL.md) when the runs already
 exist, or with [design-study](../design-study/SKILL.md).
 
@@ -51,5 +51,5 @@ configuration's repository yourself. Record what the study shows with
 ## Gotchas
 
 - A faster component does not make a faster run unless it is on the critical path
-  (`knowledge-base/glossary.md`).
-- Compiler flags can change answers: see `knowledge-base/optimisation/compiler-flags.md`.
+  ([glossary](../../knowledge-base/glossary.md#critical-path)).
+- Compiler flags can change answers: see [compiler flags](../../knowledge-base/optimisation/compiler-flags.md).

@@ -20,7 +20,7 @@ first.
 ## 2. Versions, evidence and confidence
 
 - `obtained_with` states the versions, as the page of the model in
-  `knowledge-base/models/` says to write them.
+  [models/](../../knowledge-base/models/) says to write them.
 - Pin a study as `studies/<path>.md@<revision>`, its current `revision`.
 - Confidence follows the evidence ([Confidence](../../knowledge-base/README.md#confidence)): one study without
   repeated runs is at most `medium`, and an issue, a forum post or a person's account is `low`.

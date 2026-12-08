@@ -23,7 +23,7 @@ cannot read is a gap to report there.
 - Each run is a payu experiment, the directory with its `config.yaml` and the `archive` link payu creates, or a
   Rose suite.
 - The runs have finished, and wrote the timers that the model's application reads
-  (`knowledge-base/methodology/reading-timers.md`). A run of ACCESS-OM3, for example,
+  ([reading timers](../../knowledge-base/methodology/reading-timers.md)). A run of ACCESS-OM3, for example,
   writes ESMF's profiling summary only if `ESMF_RUNTIME_PROFILE` was turned on.
 - They simulate the same period, with the same start and length, or their times cannot be compared.
 - They all sit inside one directory, which becomes the working directory. A symbolic link to a run elsewhere is
@@ -37,7 +37,7 @@ read them from the runs:
 - For a payu run, the repository of its control directory (`git -C <run> remote get-url origin`) and the
   commit it started from. payu's run log, on by default, commits the changed configuration files as
   "<date>: Run <n>" as each run starts, though not all of them: MOM6's `MOM_input`, for one, is left out
-  (`knowledge-base/methodology/study-design.md`). In
+  ([study design](../../knowledge-base/methodology/study-design.md#studies-of-existing-runs)). In
   `git -C <run> log`, the run started from the last such commit, or from the newest commit before its start if
   there is none. A change still uncommitted (`git -C <run> status --porcelain`) came after it, unless the run
   log was off (`runlog` in `config.yaml`) or the file is one it leaves out: then ask the person.
