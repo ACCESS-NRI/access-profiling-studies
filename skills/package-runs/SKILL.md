@@ -32,9 +32,11 @@ cannot read is a gap to report there.
 
 ## 3. Read the versions from each run
 
-access-profiling records the versions of the experiments it generates, not of those it adds (as of v0.3; reported
-as [access-profiling issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138)), so read them from the
-runs:
+access-profiling v0.3 records the versions of the experiments it generates, not of those it adds
+([access-profiling issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138)). After v0.3, its `main`
+also records what Payu or Rose recorded of each added run, in the history of the study file
+([access-profiling](../../knowledge-base/tools/access-profiling.md#fixed-after-v03)). Either way, read them from the
+runs, and check them against that history where it has them:
 
 - For a payu run, the repository of its control directory (`git -C <run> remote get-url origin`) and the
   commit it started from. payu's run log, on by default, commits the changed configuration files as

@@ -103,6 +103,17 @@ The process grids give the ranks: 16 × 16 = 256 for the UM and 16 × 15 = 240 f
   which reads its grid, blocks and ranks from `ice/cice_in.nml`
   ([L34-L43](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L34-L43);
   [esm16.py L119-L123](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/models/esm16.py#L119-L123)).
+  No release up to `access-esm1p6/2026.04.002` installs `cice_access.exe`. That release builds CICE5 `2026.07.000`
+  with the grid and blocks compiled in, and that CICE5 puts them in the executable's name
+  ([spack.yaml L30-L33](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/2026.04.002/spack.yaml#L30-L33);
+  [CMakeLists.txt L314](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/CMakeLists.txt#L314)). CICE5 names it `cice_${CICE_DRIVER}.exe` from
+  commit `345d1fb` on, which the head of ACCESS-ESM1.6 pull request 221 builds, and `2026.10.000` keeps that name
+  ([spack.yaml L30-L32](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/61013e921c1c3c566dff05655aba6823e62c8878/spack.yaml#L30-L32);
+  [CMakeLists.txt L365](https://github.com/ACCESS-NRI/cice5/blob/345d1fba9ab4b7c01aa556f310094c7831e931f3/CMakeLists.txt#L365);
+  [L332](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/CMakeLists.txt#L332)). So a run with a layout of a release stops before the model starts,
+  and a study of a release with layouts loads a prerelease of that pull request, `access-esm1p6/pr221-<n>`, as
+  access-profiling's `main` says after v0.3
+  ([esm16.py L17-L31](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/src/access/profiling/models/esm16.py#L17-L31)).
 - It reads the UM's timers and total walltime from `atmosphere/<UM_STDOUT_FILE>0`, MOM5's FMS timers from the
   model's standard output, CICE5's from `ice/ice_diag.d`, and Payu's job file
   ([L45-L51](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L45-L51)).
@@ -115,7 +126,7 @@ See [ACCESS-ESM1.6 findings](../INDEX.md#findings-access-esm16).
 
 ## Open questions
 
-- Which module provides `cice_access.exe`, the runtime-grid CICE5 that access-profiling's layouts run, is not stated
-  in access-profiling v0.3. The release's build compiles CICE5 for its grid and blocks, and the scaling study loads
-  `access-esm1p6/pr221-2`, a test build of a CICE5 that takes them at run time, without saying why (see its page).
+- When a release will install `cice_access.exe`, the runtime-grid CICE5 that access-profiling's layouts run.
+  ACCESS-ESM1.6 pull request 221, whose prereleases build it, is still open. The scaling study loads
+  `access-esm1p6/pr221-2` (see its page).
 - What limits the scaling beyond 5 nodes is not measured: the study shows only whole-model times.

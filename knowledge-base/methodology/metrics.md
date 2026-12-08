@@ -1,5 +1,5 @@
 ---
-summary: The metrics of a profiling study, which access-profiling v0.3 gives and which it lacks, how to read each and its pitfalls. None is computed here.
+summary: The metrics of a profiling study, which access-profiling v0.3 gives, which it lacks and which main has added since, and how to read each. None is computed here.
 tags: [scaling, cost, load-balance, timers]
 ---
 
@@ -21,6 +21,11 @@ states one only where its source states it, with the source's versions. The term
 | Imbalance over the PEs, `(max - min) / mean` | computed only for logs with a value for each PE, which no ACCESS log gives | [parser.py L170-L180, L217-L274](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/parser.py#L170-L274), [log-formats.md L98-L101](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/log-formats.md?plain=1#L98-L101) |
 | [SYPD](../glossary.md#sypd), cost in [SU](../glossary.md#su) of a run or per simulated year, core-hours | not computed | no code of the tag computes them; SU appears only as an abbreviation ([abbreviations.md L22](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/abbreviations.md?plain=1#L22)) |
 | [Critical path](../glossary.md#critical-path) | not computed | as above |
+
+After `v0.3`, `main` computes the cost of each experiment's job in SU, and per model year, and its model years per
+day (SYPD), from the `tmax` of a region that the study names as the job (pull request 141, in no release as of
+2026-12-08; [access-profiling](../tools/access-profiling.md#fixed-after-v03)). Core-hours and the critical path are
+still not computed.
 
 ## Time per region
 
@@ -99,12 +104,16 @@ that give only the minimum, mean and maximum; the spread of repeated runs, which
 code ([run-to-run-variability.md L94-L121](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/run-to-run-variability.md?plain=1#L94-L121));
 the critical path of a coupled run; and the parsers of `med.log`, the OASIS3-MCT timers and the libaccessom2
 timers ([OASIS3-MCT](../components/oasis3-mct.md#timers); [libaccessom2](../components/libaccessom2.md#timers)).
+Of these, `main` has since added SYPD and the cost in SU, which [access-profiling issue 136](https://github.com/ACCESS-NRI/access-profiling/issues/136)
+asked for.
 
 ## Open questions
 
-- Whether and when access-profiling will compute SYPD and costs in SU: its repository at v0.3 does not mention
-  them beyond the abbreviation SU, and [access-profiling issue 136](https://github.com/ACCESS-NRI/access-profiling/issues/136)
-  asks for them (2026-12-03).
+- Which release of access-profiling will first compute SYPD and costs in SU, which its `main` branch has done since
+  2026-12-07.
 - Why two studies show efficiencies above 100%: neither measures the cause.
 - Which time a throughput or a cost should count for these models (the whole job, the model run, or the time
-  stepping) is not settled by any source here.
+  stepping) is not settled by any source here. access-profiling leaves it to the study, which names the region
+  whose `tmax` is the job; its user guide names Payu's `payu_total_duration_seconds`, "which runs from setting up the
+  run to archiving it"
+  ([scaling-studies.md L170-L172](https://github.com/ACCESS-NRI/access-profiling/blob/1a9260b3f64d2df49d77769ee8b144a53f067993/documentation/docs/pages/user-guide/scaling-studies.md?plain=1#L170-L172)).

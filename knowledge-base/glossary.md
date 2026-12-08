@@ -167,12 +167,14 @@ the same application on several numbers of cores
 
 A service unit, NCI's unit of charge. A job is charged in SU per hour of its resources, at the rate of its
 queue ([Queue Limits](https://opus.nci.org.au/spaces/Help/pages/90308823/Queue+Limits), as of 2026-12-03).
-See [Gadi](platforms/gadi.md#charging). access-profiling does not compute costs in SU as of v0.3.
+See [Gadi](platforms/gadi.md#charging). access-profiling does not compute costs in SU as of v0.3; its `main`
+branch has since 2026-12-07 ([access-profiling](tools/access-profiling.md#fixed-after-v03)).
 
 ## SYPD
 
 Simulated years per day: the years a run simulates in a day of wall time. The mediator of CMEPS computes it from
 the wall time of a run and writes it to its log as "# simulated years / cmp-day"
 ([med_phases_profile_mod.F90 L229-L230](https://github.com/ACCESS-NRI/CMEPS/blob/c589f84a3f3da95f52418c7692cbe7fa45d8ac53/mediator/med_phases_profile_mod.F90#L229-L230)).
-access-profiling does not compute it as of v0.3, so no page states one unless its source does (see
+access-profiling does not compute it as of v0.3, and its `main` branch has since 2026-12-07, as model years per day
+([access-profiling](tools/access-profiling.md#fixed-after-v03)). No page states one unless its source does (see
 [metrics](methodology/metrics.md)).

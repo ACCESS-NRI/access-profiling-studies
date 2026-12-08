@@ -124,6 +124,10 @@ blocks. They overlap: Dynamics, Advection and Column do not overlap each other a
 access-profiling reads them with `CICE5ProfilingParser`, which keeps only the statistics over processes
 ([log-formats.md L13, L23-L24](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/log-formats.md?plain=1#L13-L24);
 [cice5_parser.py](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/cice5_parser.py)).
+In v0.3 it matches a timer name with `\w+`
+([cice5_parser.py L64](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/cice5_parser.py#L64)),
+so CICE5's `Cat Conv` timer, whose name has a space, is dropped; `main` reads it since pull request 142
+([access-profiling](../tools/access-profiling.md#fixed-after-v03)).
 
 - **CICE6** prints them into `log/ice.log` ([index.md L216](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L216);
   [ice_comp_nuopc.F90 L1284](https://github.com/ACCESS-NRI/CICE/blob/CICE6.6.3-1/cicecore/drivers/nuopc/cmeps/ice_comp_nuopc.F90#L1284)).
@@ -154,15 +158,12 @@ access-profiling reads them with `CICE5ProfilingParser`, which keeps only the st
 
 ## Open questions
 
-- `CICE5ProfilingParser` matches a timer name with `\w+` ([cice5_parser.py L64](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/cice5_parser.py#L64)),
-  so CICE5's `Cat Conv` timer, whose name has a space, is not read: a test at access-profiling commit `0ace40b` dropped it,
-  reported as [access-profiling issue 139](https://github.com/ACCESS-NRI/access-profiling/issues/139).
 - access-profiling v0.3 says ACCESS-ESM1.6's sea ice runs `cice_access.exe` and reads its blocks from
   `ice/cice_in.nml` ([index.md L39-L43](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L39-L43)),
   while `release-piControl-2.1` runs `cice_access_360x300_30x300.exe`
-  ([access-profiling issue 140](https://github.com/ACCESS-NRI/access-profiling/issues/140)). Which ESM1.6 module builds a CICE5 that reads
-  its blocks at run time is not stated; ACCESS-ESM1.6 pull request 221 builds one (see
-  [piControl-2.0](../studies/access-model-scaling/ACCESS-ESM1.6/piControl-2.0.md#open-questions)). For ACCESS-OM2,
+  ([access-profiling issue 140](https://github.com/ACCESS-NRI/access-profiling/issues/140)). After v0.3, its `main`
+  says that no release up to `access-esm1p6/2026.04.002` installs `cice_access.exe`, and that the prereleases of
+  ACCESS-ESM1.6 pull request 221 do ([ACCESS-ESM1.6](../models/access-esm1.6.md)). For ACCESS-OM2,
   access-profiling says that the CICE5 of `access-om2/2026.08.002` and later, `cice_auscom.exe`, reads its grid when
   it runs, and that the `-4.1` and `_bgc` releases run executables compiled for their layout
   ([index.md L149-L152](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L149-L152)).

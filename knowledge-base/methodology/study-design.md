@@ -113,7 +113,9 @@ Before anything is generated, state to the person who will run it the number of 
 walltime of each, which the plan shows while creating nothing, the runs of each (`nruns`) and the NCI project
 charged ([guide L97-L99](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/guide.md?plain=1#L97-L99);
 [experiments.md L300-L336](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/user-guide/experiments.md?plain=1#L300-L336);
-[design-study](../../skills/design-study/SKILL.md#4-the-size-of-the-plan)). Give a cost in SU only when access-profiling computes it, which v0.3 does not ([metrics](metrics.md)). A plan
+[design-study](../../skills/design-study/SKILL.md#4-the-size-of-the-plan)).
+Give a cost in SU only when access-profiling computes it, which v0.3 does not, and `main` does for jobs that have
+run ([metrics](metrics.md)). A plan
 with more experiments than the question needs calls for a stricter allocation strategy (the same lines of the guide).
 
 ## The notebook
@@ -159,6 +161,7 @@ record ([cesm_cmeps.py L43-L82, L92-L132](https://github.com/payu-org/payu/blob/
 
 - How long a run each configuration needs for representative timings: no source here compares run lengths of
   one configuration.
-- What a plan costs in SU: access-profiling v0.3 does not compute it.
+- What a plan costs in SU before it runs: access-profiling computes the cost of jobs that have run, from their time
+  (`main`, after v0.3), not of a plan.
 - How many layouts per size find the fastest: the ESM1.6 study kept the fastest of 1 to 47, with no stated
   criterion ([piControl-2.0](../studies/access-model-scaling/ACCESS-ESM1.6/piControl-2.0.md#setup)).
