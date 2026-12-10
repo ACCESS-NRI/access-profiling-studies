@@ -101,6 +101,17 @@ executable for each submodel
 while ACCESS-OM3 has one for the whole model
 ([release-MC_25km_jra_ryf-2.0-beta](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/config.yaml#L33)).
 
+## ndtd and ndte
+
+The sub-steps of CICE's sea-ice dynamics. `ndtd` is the "number of dynamics/advection/ridging/steps per thermo
+timestep", 1 by default, and `ndte` the "number of EVP subcycles", 120 by default
+([CICE 6.6.3 documentation L239](https://github.com/CICE-Consortium/CICE/blob/CICE6.6.3/doc/source/user_guide/ug_case_settings.rst?plain=1#L239),
+[L552](https://github.com/CICE-Consortium/CICE/blob/CICE6.6.3/doc/source/user_guide/ug_case_settings.rst?plain=1#L552)).
+CICE5 has the same defaults, with "dynamic time steps per thermodynamic time step" and "subcycles per dynamics
+timestep" ([ice_init.F90 L276-L277, `2026.07.000`](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/source/ice_init.F90#L276-L277)).
+So the EVP solver runs `ndte` subcycles in each of `ndtd` dynamics steps for each thermodynamic step. See
+[CICE](components/cice.md#performance-settings).
+
 ## ntasks, rootpe, nthreads and pestride
 
 The settings of each component in the `PELAYOUT_attributes` of ACCESS-OM3's `nuopc.runconfig`, as

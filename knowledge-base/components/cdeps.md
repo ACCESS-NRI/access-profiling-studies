@@ -1,7 +1,7 @@
 ---
 summary: CDEPS data components DATM and DROF, which read the atmospheric and runoff forcing of ACCESS-OM3 and ACCESS-rOM3 from files onto the model's mesh
 models: [ACCESS-OM3, ACCESS-rOM3]
-components: [CDEPS, PIO]
+components: [CDEPS, ESMF, PIO]
 tags: [io, coupling, decomposition, timers]
 obtained_with:
   - configuration: ACCESS-NRI/access-om3-configs@release-MC_25km_jra_ryf-2.0-beta

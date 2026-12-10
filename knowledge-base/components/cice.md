@@ -1,5 +1,5 @@
 ---
-summary: CICE sea ice (CICE4, CICE5, CICE6), its grid cut into blocks dealt out to ranks; CICE4 and CICE5 builds fix grid and blocks, CICE6 reads them from ice_in
+summary: CICE sea ice (CICE4, CICE5, CICE6), its grid cut into blocks dealt out to ranks; compiled in by CICE4 and CICE5 before 2026.10.000, read at run time by the rest
 models: [ACCESS-OM2, ACCESS-OM3, ACCESS-rOM3, ACCESS-ESM1.5, ACCESS-ESM1.6, ACCESS-CM3]
 components: [CICE4, CICE5, CICE6]
 tags: [decomposition, layout, load-balance, halo-exchange, time-stepping, io, timers]
@@ -52,6 +52,8 @@ These are CICE6's documents. See [domain decomposition](../optimisation/domain-d
 number of ranks from its ESMF VM, and its threads from `nthreads`
 ([ice_comp_nuopc.F90 L347-L361](https://github.com/ACCESS-NRI/CICE/blob/CICE6.6.3-1/cicecore/drivers/nuopc/cmeps/ice_comp_nuopc.F90#L347-L361)).
 Its `openmp` variant defaults to off ([package.py L29](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access_cice/package.py#L29)).
+A reviewer advises against OpenMP: it "is buggy for MOM6 (crashes) and not performant for CICE6. Unsure about
+CICE5/CICE4" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820265137)).
 Changing the layout may need a new `max_blocks` ([Overview.md L55-L58](https://github.com/ACCESS-NRI/access-om3-configs/blob/docs-2026.11.000/documentation/docs/pages/configurations/Overview.md?plain=1#L55-L58)).
 
 | As of | Ranks (`ice_ntasks`, from rank 0) | Grid | Blocks | Distribution |
@@ -63,15 +65,25 @@ access-profiling v0.3 notes that the 25 km release holds about 7.5 of its 30 × 
 and its own presets aim at 5 to 8 blocks per rank
 ([om3.py L63-L69](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/models/om3.py#L63-L69)).
 
-**CICE5**, as of `cice5@2026.07.000`, has its grid, block size and `max_blocks` compiled in, through the spack
+**CICE5**, up to `cice5@2026.07.000`, has its grid, block size and `max_blocks` compiled in, through the spack
 variants `nxglob`, `nyglob`, `blckx`, `blcky` and `mxblcks`; the driver is `auscom` for ACCESS-OM2 and `access` for
 ACCESS-ESM1.6
 ([package.py L59-L63, L98-L116](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.09.006/spack_repo/access/nri/packages/cice5/package.py#L59-L116);
 [CMakeLists.txt L104-L109](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/CMakeLists.txt#L104-L109)).
 The executable's name gives the driver, the grid and the block size
-([L314](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/CMakeLists.txt#L314)). In the layouts access-profiling
-v0.3 makes for ACCESS-ESM1.6, each rank holds one block spanning the whole y extent, so CICE5 runs on a number of
-cores that divides 360 ([index.md L34-L37](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L34-L37)).
+([L314](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/CMakeLists.txt#L314)). From `cice5@2026.10.000`, CICE5
+reads them at run time, as CICE6 does: `nprocs`, the grid and the blocks are set in `domain_nml` of `cice_in.nml`,
+and the executable is `cice_<driver>.exe`
+([README.md L24-L49, L76-L81](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/README.md?plain=1#L24-L81)).
+`max_blocks = -1` is then recommended, each task setting it to the blocks it owns; the `access` driver requires
+`max_blocks == 1`, "exactly one block per task", and aborts at startup otherwise, while the `auscom` driver has no
+such restriction ([L55-L74](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/README.md?plain=1#L55-L74)).
+`access-om2/2026.08.002` builds `cice5@2026.10.000`
+([spack.yaml L20-L23](https://github.com/ACCESS-NRI/ACCESS-OM2/blob/2026.08.002/spack.yaml#L20-L23)), and
+`access-esm1p6/2026.04.002` builds `cice5@2026.07.000` with `nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`
+([spack.yaml L30-L33](https://github.com/ACCESS-NRI/ACCESS-ESM1.6/blob/2026.04.002/spack.yaml#L30-L33)).
+In the layouts access-profiling v0.3 makes for ACCESS-ESM1.6, each rank holds one block spanning the whole y extent,
+so CICE5 runs on a number of cores that divides 360 ([index.md L34-L37](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L34-L37)).
 
 | As of | Ranks | Executable | `distribution_type`, `processor_shape` |
 |---|---|---|---|
@@ -100,12 +112,13 @@ layout gives it 12 ranks ([index.md L106-L110](https://github.com/ACCESS-NRI/acc
   [L11](https://github.com/ACCESS-NRI/access-om2-configs/blob/release-025deg_jra55_ryf-4.1/accessom2.nml#L11),
   [L13](https://github.com/ACCESS-NRI/access-om2-configs/blob/release-01deg_jra55_ryf-4.1/accessom2.nml#L13);
   see [libaccessom2](libaccessom2.md)). The 0.1° release sets
-  `ndtd = 2` and the others `ndtd = 1`, all with `ndte = 120` ([cice_in.nml L26, L103](https://github.com/ACCESS-NRI/access-om2-configs/blob/release-01deg_jra55_ryf-4.1/ice/cice_in.nml#L26-L103)).
+  `ndtd = 2` and the others `ndtd = 1`, all with `ndte = 120` ([ndtd and ndte](../glossary.md#ndtd-and-ndte);
+  [cice_in.nml L26, L103](https://github.com/ACCESS-NRI/access-om2-configs/blob/release-01deg_jra55_ryf-4.1/ice/cice_in.nml#L26-L103)).
   ACCESS-ESM1.6 sets `dt = 3600` ([cice_in.nml L4](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/ice/cice_in.nml#L4))
   and `dt_cice = 3600` ([input_ice.nml L9](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/ice/input_ice.nml#L9)).
 - **Blocks, as CICE6's guide puts it.** Blocks should probably not have fewer than about 8 to 10 cells each way, more
-  square blocks cut communication, and 3 to 8 blocks per processor often give room for load balance. With OpenMP,
-  `OMP_STACKSIZE` should be 32M or more ([ug_implementation.rst L648-L685](https://github.com/CICE-Consortium/CICE/blob/CICE6.6.3/doc/source/user_guide/ug_implementation.rst?plain=1#L648-L685)).
+  square blocks cut communication, and 3 to 8 blocks per processor often give room for load balance
+  ([ug_implementation.rst L660-L673](https://github.com/CICE-Consortium/CICE/blob/CICE6.6.3/doc/source/user_guide/ug_implementation.rst?plain=1#L660-L673)).
   The `maskhalo` options skip halo communication where there is no ice, and usually improve timings
   ([L803-L810](https://github.com/CICE-Consortium/CICE/blob/CICE6.6.3/doc/source/user_guide/ug_implementation.rst?plain=1#L803-L810)).
 - **I/O.** CICE6 writes through [PIO](pio.md) with the `ICE_modelio` settings of `nuopc.runconfig` (one I/O task,
@@ -163,10 +176,8 @@ so CICE5's `Cat Conv` timer, whose name has a space, is dropped; `main` reads it
   while `release-piControl-2.1` runs `cice_access_360x300_30x300.exe`
   ([access-profiling issue 140](https://github.com/ACCESS-NRI/access-profiling/issues/140)). After v0.3, its `main`
   says that no release up to `access-esm1p6/2026.04.002` installs `cice_access.exe`, and that the prereleases of
-  ACCESS-ESM1.6 pull request 221 do ([ACCESS-ESM1.6](../models/access-esm1.6.md)). For ACCESS-OM2,
-  access-profiling says that the CICE5 of `access-om2/2026.08.002` and later, `cice_auscom.exe`, reads its grid when
-  it runs, and that the `-4.1` and `_bgc` releases run executables compiled for their layout
-  ([index.md L149-L152](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/index.md?plain=1#L149-L152)).
+  ACCESS-ESM1.6 pull request 221 do ([ACCESS-ESM1.6](../models/access-esm1.6.md)).
 - Whether CICE6's guidance on block sizes holds for the CICE4 and CICE5 forks was not checked; CICE4's source was
   not read.
-- No ACCESS build checked here turns on CICE's OpenMP, so threading CICE is untested in these configurations.
+- No ACCESS build checked here turns on CICE's OpenMP, and no measurement of it in these configurations was found;
+  a reviewer reports that it does not perform for CICE6 ([above](#decomposition)).
