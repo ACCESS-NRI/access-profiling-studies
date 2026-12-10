@@ -125,8 +125,8 @@ is a draft. Pages carry no state of review: git keeps it.
 ### People's content is attributed and kept
 
 - Runs a person made are packaged as a study, with a notebook and a study page like every other study
-  (the `package-runs` task guide), rather than described in words. So they look the same as every other
-  study, and they are checked the same way.
+  (the [package-runs](../skills/package-runs/SKILL.md) task guide), rather than described in words. So they
+  look the same as every other study, and they are checked the same way.
 - Anything else a person provides is recorded in their own terms. A finding gets a `person:` entry in its
   evidence, and a sentence on another page ends with "(name or role, date)".
 - A person is named only with their agreement. Otherwise, name their role or the meeting.
@@ -187,8 +187,9 @@ pages must follow them.
 There are three ways to contribute:
 
 1. **Hand an agent your existing runs.** It packages them as a study, with a notebook and a study page
-   (the `package-runs` task guide).
-2. **Tell an agent what you know.** It records it, attributed to you (the `record-knowledge` task guide).
+   (the [package-runs](../skills/package-runs/SKILL.md) task guide).
+2. **Tell an agent what you know.** It records it, attributed to you (the
+   [record-knowledge](../skills/record-knowledge/SKILL.md) task guide).
 3. **Write a page yourself**, starting from its template in [`templates/`](templates/).
 
 With [pre-commit](https://pre-commit.com) installed (`pip install pre-commit`, then `pre-commit install`),
