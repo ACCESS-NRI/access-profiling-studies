@@ -8,6 +8,9 @@ obtained_with:
     model_version: access-om3/2026.05.002
   - configuration: ACCESS-NRI/access-om3-configs@release-MCW_100km_era_iaf-1.0-beta
     model_version: access-om3/2026.05.004
+  - configuration: ACCESS-NRI/access-om3-configs@373e97c247de27489846a715889822d6ba160290
+    branch: dev-MC_panan4km_jra_iaf+isf
+    model_version: access-om3/2026.11.000
   - configuration: claireyung/access-om3-configs@b4372bea8f614b57a82e4cbcb427a2f71f2d39e6
     branch: access-rom3-panan4km-iceshelf
     model_version: access-om3/pr189-19
@@ -41,8 +44,9 @@ through PIO.
   [L63-L65](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.004/spack.yaml#L63-L65);
   [OM2 spack.yaml L41-L43](https://github.com/ACCESS-NRI/ACCESS-OM2/blob/2026.08.001/spack.yaml#L41-L43)), whose tag
   `pio2_6_8` is commit [`39e558441197b0b98f69b989708b3df22a5d7438`](https://github.com/NCAR/ParallelIO/tree/39e558441197b0b98f69b989708b3df22a5d7438).
-  `access-om3/pr189-19` has it too
-  ([spack.yaml L65-L67](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L65-L67)).
+  `access-om3/pr189-19` and `access-om3/2026.11.000` have it too
+  ([spack.yaml L65-L67](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/1e97b1e14d0fc877efb0a34a7801ebae55056adb/spack.yaml#L65-L67);
+  [L64-L66](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.11.000/spack.yaml#L64-L66)).
 - In ACCESS-OM3, access3-share and `access-cice io_type=PIO` depend on it
   ([access3_share package.py L39-L43](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access3_share/package.py#L39-L43);
   [access_cice L55](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access_cice/package.py#L55)).
@@ -70,6 +74,17 @@ PETs divided by the stride, and the root to 0 ([driver_pio_mod.F90 L304-L334, L3
 It writes each component's PIO settings at the top of that component's log (L370-L371). `DRIVER_attributes` set the
 rearrangers' communication, such as `pio_rearr_comm_type = p2p`
 ([nuopc.runconfig L7-L17](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runconfig#L7-L17)).
+
+PIO puts the I/O task `i`, from 0, of a component of `n` ranks on its rank `(pio_root + i × pio_stride) mod n`,
+wrapping round, and refuses settings where `pio_numiotasks × pio_stride > n`
+([pioc.c L1306, L1365](https://github.com/NCAR/ParallelIO/blob/39e558441197b0b98f69b989708b3df22a5d7438/src/clib/pioc.c#L1306-L1365); the driver passes `pio_root` as the base,
+[driver_pio_mod.F90 L366-L368](https://github.com/ACCESS-NRI/CMEPS/blob/2ebe617317e07700df8a2e96f2f79165a83c5a5a/cesm/nuopc_cap_share/driver_pio_mod.F90#L366-L368)).
+The check counts a whole stride after the last I/O task, so it refuses tasks that would fit: on 1092 ranks with a
+stride of 104 and a root of 1, an 11th task would sit on rank 1041, but 11 × 104 = 1144 > 1092. An issue of
+ParallelIO reports this and proposes `(num_iotasks - 1) * stride >= num_comptasks` as the check
+([issue 1986](https://github.com/NCAR/ParallelIO/issues/1986#issuecomment-7175793451)); the issue and a linked pull
+request were open on 2026-12-10. A reviewer puts it as: "only *full* nodes are accounted for" (reviewer of this
+knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820718207)).
 The ACCESS-OM3 documentation says to use `netcdf4p` for parallel I/O, not `netcdf4c` (deprecated) or `pnetcdf` (not
 in the dependencies); `netcdf` uses one PE; and MOM6 ignores `OCN_modelio`, its I/O being set in `fms2_io_nml` of
 `input.nml` ([Overview.md L59-L64](https://github.com/ACCESS-NRI/access-om3-configs/blob/docs-2026.11.000/documentation/docs/pages/configurations/Overview.md?plain=1#L59-L64)).
@@ -78,13 +93,22 @@ in the dependencies); `netcdf` uses one PE; and MOM6 ignores `OCN_modelio`, its 
 |---|---|---|---|---|---|
 | `release-MC_25km_jra_ryf-2.0-beta` ([L309-L367](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runconfig#L309-L367)) | 4, subset | 1, box | 1, box | 1, subset | none |
 | `release-MCW_100km_era_iaf-1.0-beta` ([L318-L391](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MCW_100km_era_iaf-1.0-beta/nuopc.runconfig#L318-L391)) | 4, subset | 1, box | 1, box | 1, subset | 1, box |
-| rOM3 `b4372be` ([L310-L367](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/nuopc.runconfig#L310-L367)) | 4, subset | 1, box | 1, box | 1, subset | none |
+| rOM3 `dev-MC_panan4km_jra_iaf+isf` at `373e97c` ([L309-L366](https://github.com/ACCESS-NRI/access-om3-configs/blob/373e97c247de27489846a715889822d6ba160290/nuopc.runconfig#L309-L366)) | 10, box | 1, box | 10, box | 1, subset | none |
 
-The table gives the I/O tasks and the rearranger. All of these use `netcdf4p`, `pio_stride = 1` and `pio_root = 1`,
-and no configuration sets async I/O tasks (`pio_asyncio_ntasks = 0`,
+The table gives the I/O tasks and the rearranger. All of these use `netcdf4p` and `pio_root = 1`, and a stride of 1,
+except the mediator and CICE6 of rOM3, whose stride of 104 puts one I/O task on each node of `normalsr`. That branch
+moved its mediator to the box rearranger, and both to 10 I/O tasks, on 2026-11-26, for issue 1901 of
+access-om3-configs
+([0d695e4](https://github.com/ACCESS-NRI/access-om3-configs/commit/0d695e40ea71765bfc64607045aa93885d580f83),
+[068e89e](https://github.com/ACCESS-NRI/access-om3-configs/commit/068e89e601e4f2350aa3a968403d46e8225fb32b)).
+The fork that the [rOM3 study](../studies/access-model-scaling/ACCESS-rOM3/panan4km_iceshelf.md) ran gave its mediator
+4 I/O tasks, subset, and CICE6 one, box, all with a stride of 1
+([L310-L367](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/nuopc.runconfig#L310-L367);
+[ACCESS-rOM3](../models/access-rom3.md#configurations-and-versions)). No configuration sets async I/O tasks
+(`pio_asyncio_ntasks = 0`,
 [L48-L50](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runconfig#L48-L50);
 [MCW L48-L50](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MCW_100km_era_iaf-1.0-beta/nuopc.runconfig#L48-L50);
-[rOM3 L48-L50](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/nuopc.runconfig#L48-L50)).
+[rOM3 L48-L50](https://github.com/ACCESS-NRI/access-om3-configs/blob/373e97c247de27489846a715889822d6ba160290/nuopc.runconfig#L48-L50)).
 
 **ACCESS-OM2.** CICE5 fixes its own settings in the code: `netcdf4p`, a stride of 1, every CICE5 task an I/O task,
 and the box rearranger ([ice_pio.F90 L36, L45-L56](https://github.com/ACCESS-NRI/cice5/blob/2026.07.000/io_pio/ice_pio.F90#L36-L56)).

@@ -57,7 +57,8 @@ from `PELAYOUT_attributes` (`cpl_*` for the mediator). It stops if `ntasks` or `
 NUOPC as the maximum PEs per PET
 ([esm.F90 L954-L999](https://github.com/ACCESS-NRI/CMEPS/blob/2ebe617317e07700df8a2e96f2f79165a83c5a5a/cesm/driver/esm.F90#L954-L999)).
 Without ESMF-aware threading, a component's PETs are `rootpe`, `rootpe + stride`, …
-([L1018-L1028](https://github.com/ACCESS-NRI/CMEPS/blob/2ebe617317e07700df8a2e96f2f79165a83c5a5a/cesm/driver/esm.F90#L1018-L1028)).
+([L1018-L1028](https://github.com/ACCESS-NRI/CMEPS/blob/2ebe617317e07700df8a2e96f2f79165a83c5a5a/cesm/driver/esm.F90#L1018-L1028)),
+without wrapping round, unlike the I/O tasks that PIO places on a component's ranks ([PIO](pio.md#performance-settings)).
 All three configurations use one thread and a stride of 1:
 
 | As of | ATM, CPL, ICE, ROF | OCN | WAV |
@@ -70,6 +71,10 @@ The ACCESS-OM3 documentation says that CICE and MOM run in parallel when they ar
 subsequent lines of `nuopc.runseq`, since these steps do not depend on each other; putting all the ocean steps
 before all the sea-ice steps is very slow and for testing only
 ([Overview.md L95-L97](https://github.com/ACCESS-NRI/access-om3-configs/blob/docs-2026.11.000/documentation/docs/pages/configurations/Overview.md?plain=1#L95-L97)).
+In tests of sea-ice drag for `MC_25km_jra_iaf`, a run of "consecutive ice then ocean (rather than concurrent)"
+"does probably give the best results so far", but "isn't a feasible permanent choice due to the performance impact
+of running ice&ocean consecutively"; the comment gives no timings
+([access-om3-configs issue 1883](https://github.com/ACCESS-NRI/access-om3-configs/issues/1883#issuecomment-6843454060)).
 See [coupled load balance](../optimisation/coupled-load-balance.md) and [process placement](../optimisation/process-placement.md).
 
 ## Performance settings
