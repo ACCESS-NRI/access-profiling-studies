@@ -48,6 +48,8 @@ GITHUB_REF = re.compile(
     r"|raw\.githubusercontent\.com/[^/]+/[^/]+/((?:refs/(?:heads|tags)/)?[^/?#]+)"
 )
 TAG_LIKE = re.compile(r"\d+\.\d+|^v\d+$")
+# A link to lines of a file that GitHub renders, which shows the lines only in its code view, with `?plain=1`.
+RENDERED_LINES = re.compile(r"github\.com/[^/]+/[^/]+/blob/[^?#]+\.(?:md|markdown|rst|adoc|org)(\?[^#]*)?#L\d", re.I)
 # A link target, inline or as a reference definition.
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|^\s{0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)", re.M)
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
@@ -298,6 +300,12 @@ def non_permalink(url: str) -> str | None:
     if COMMIT.fullmatch(ref) or TAG_LIKE.search(ref):
         return None
     return ref
+
+
+def hides_lines(url: str) -> bool:
+    """Returns whether a link to lines of a file that GitHub renders, such as Markdown, lacks `?plain=1`."""
+    match = RENDERED_LINES.search(url)
+    return match is not None and "plain=1" not in (match.group(1) or "")
 
 
 def _check_person(page: Page, entry: dict, problems: Problems) -> None:
@@ -574,6 +582,8 @@ def check_links(root: Path, problems: Problems) -> None:
                 branch = non_permalink(target) if in_kb else None
                 if branch is not None:
                     problems.add(path, f"{target} links the branch `{branch}`. Link a commit or a tag instead.")
+                if in_kb and hides_lines(target):
+                    problems.add(path, f"{target} links lines that GitHub does not show. Add `?plain=1` before `#L`.")
                 continue
             local = urllib.parse.unquote(target.split("#", 1)[0].split("?", 1)[0])
             # GitHub resolves a link that starts with / from the root of the repository.

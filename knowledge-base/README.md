@@ -86,8 +86,10 @@ evidence:
     how: experience with the 25 km configuration   # e.g. ran the packaged runs, experience, a meeting
 ```
 
-A link to a file on GitHub names a commit or a tag, never a branch such as `main`. A forum post is cited
-by its own link, such as `https://forum.access-hive.org.au/t/5446/5`.
+A link to a file on GitHub names a commit or a tag, never a branch such as `main`. A link to lines of a file that
+GitHub renders, such as Markdown or reStructuredText, adds `?plain=1` before the lines, such as
+`payu.md?plain=1#L253-L271`, or GitHub shows the rendered file without them. A forum post is cited by its own
+link, such as `https://forum.access-hive.org.au/t/5446/5`.
 
 ## Rules
 

@@ -177,6 +177,16 @@ def test_link_to_a_branch_fails(root: Path) -> None:
     assert "links the branch `dev`" in problems(root)
 
 
+def test_link_to_lines_of_a_rendered_file_needs_plain(root: Path) -> None:
+    link = "[L2-L4](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/README.md#L2-L4)"
+    edit(root, "models/access-om3.md", "See [the study]", f"{link}. See [the study]")
+    assert "links lines that GitHub does not show" in problems(root)
+    edit(root, "models/access-om3.md", "README.md#L2-L4", "README.md?plain=1#L2-L4")
+    code = "[L5](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/a.py#L5)"
+    edit(root, "models/access-om3.md", "See [the study]", f"{code}. See [the study]")
+    assert kb.check(root) == []
+
+
 def test_links_to_commits_and_tags_pass(root: Path) -> None:
     links = (
         f"[a](https://github.com/ACCESS-NRI/x/blob/{UPSTREAM}/a.md) "
