@@ -3,6 +3,8 @@
 This is what we know about the performance of the ACCESS models: how they run in parallel, where their
 time goes, what has been measured, and what made them faster. It serves three purposes: improving the
 code of the models, choosing their parallel layouts, and designing and analysing profiling studies.
+Unless a page says otherwise, optimising performance here means making a model run faster. A page that
+aims at something else, such as using fewer SU or less memory, says so.
 
 It is written for coding agents first and for people second. So every page has the same shape, and every
 claim says where it comes from and which versions of the configuration and the model it was obtained with.

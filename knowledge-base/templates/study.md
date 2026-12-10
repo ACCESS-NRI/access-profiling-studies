@@ -12,7 +12,7 @@ summary: <The question the study answers, and its answer once complete>
 # Terms from ../schema.yaml.
 models: [ACCESS-XXX]
 components: []
-platforms: [gadi-sapphire-rapids]
+platforms: [gadi-sapphire-rapids]   # each node type the runs used, such as [gadi-sapphire-rapids, gadi-cascade-lake]
 tags: [scaling]
 # planned | running | complete | abandoned. Set running in the same commit as a change to the notebook.
 progress: planned
