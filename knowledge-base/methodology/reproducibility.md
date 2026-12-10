@@ -32,6 +32,24 @@ checked. See also [bit-for-bit](../glossary.md#bit-for-bit).
   The ACCESS-OM2 WOMBATlite releases of 2026-10-20, on ACCESS-OM2 2026.08.002, are version 3.0, "not bitwise
   reproducible with their previous versions (version 2.0)", with a physical ocean state "bitwise-identical" to the
   physics-only 4.1 and 4.0 ([1602/8](https://forum.access-hive.org.au/t/1602/8)).
+
+## Determinism
+
+- A configuration is deterministic when "an identical calculation run under the same conditions" gives "the same
+  result", from rest or from a restart
+  ([README L133-L136](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/README.md?plain=1#L133-L136)).
+  A change in the answers before and after a change of the configuration comes from that change only if the
+  configuration is deterministic.
+- model-config-tests checks it over one day: `repro_determinism` compares two runs of one day from rest, and
+  `repro_determinism_restart` the second of two consecutive runs of one day in two experiments
+  ([test_bit_reproducibility.py L249-L270, L318-L341](https://github.com/ACCESS-NRI/model-config-tests/blob/v0.2.7/src/model_config_tests/config_tests/test_bit_reproducibility.py#L249-L341)). The marker `repro` selects the first and
+  not the second ([below](#how-model-config-tests-checks-it)).
+- The configuration repositories choose the tests of their CI in `config/ci.json`. On their `main` branches, at the
+  commits linked, the reproducibility tests are `repro` for access-om3-configs and access-om2-configs, and
+  `repro and (not repro_restart)` for access-esm1.6-configs, so all three run `repro_determinism`, and none
+  `repro_determinism_restart` ([OM3 L30-L33](https://github.com/ACCESS-NRI/access-om3-configs/blob/ab3526a3e6c1b7214c7dce3ea6a02cf3463adcd0/config/ci.json#L30-L33); [OM2 L14-L17](https://github.com/ACCESS-NRI/access-om2-configs/blob/65ea6478a8bca022f6bcb4c39a0b9b22b093061c/config/ci.json#L14-L17);
+  [ESM1.6 L21-L24](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/2138b71d3cbd124cf3c313343815e7a79e1e177c/config/ci.json#L21-L24)). Their releases use model-config-tests 0.2.6, 0.2.5 and 0.2.7, all with
+  `repro_determinism` (L34-L37, L18-L21, L25-L28 of the same files).
 - Repeating a run does not always give the same answers. In 2023, a forum thread on ACCESS-OM2 experiments reported
   a second "non-reproducible run", "unclear how often this occurs", and advised checking that the md5 hashes in the
   manifests of a re-run match the original run's, with versions not stated
