@@ -160,7 +160,8 @@ record ([cesm_cmeps.py L43-L82, L92-L132](https://github.com/payu-org/payu/blob/
 ## Open questions
 
 - How long a run each configuration needs for representative timings: no source here compares run lengths of
-  one configuration.
+  one configuration. A reviewer stresses it, "especially if there are time-consuming processes at the end, perhaps
+  on an yearly cadence" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4821454631)).
 - What a plan costs in SU before it runs: access-profiling computes the cost of jobs that have run, from their time
   (`main`, after v0.3), not of a plan.
 - How many layouts per size find the fastest: the ESM1.6 study kept the fastest of 1 to 47, with no stated

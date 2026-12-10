@@ -43,6 +43,10 @@ page says how to turn them on and how to read them.
   contained inside that region", and one name can appear in several places, each with its own statistics. Its
   "Total" includes the sub-regions, and its "Self" leaves them out
   ([Trace_usage.tex L72-L97](https://github.com/esmf-org/esmf/blob/v8.9.1/src/Infrastructure/Trace/doc/Trace_usage.tex#L72-L97)).
+  `[esm]` is the driver of ESMF's example. In ACCESS-OM3 the driver's region is `[ESM0001] RunPhase1`, under
+  `[ensemble] RunPhase1`, the CMEPS driver naming itself `ESM` and its instance in 4 digits
+  ([esmf_parser.py L9-L12](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/src/access/profiling/esmf_parser.py#L9-L12);
+  [ensemble_driver.F90 L326](https://github.com/ACCESS-NRI/CMEPS/blob/2ebe617317e07700df8a2e96f2f79165a83c5a5a/cesm/driver/ensemble_driver.F90#L326)).
   access-profiling merges the places of one name into one region unless asked for `hierarchical=True`
   ([log-formats.md L109-L112](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/log-formats.md?plain=1#L109-L112));
   in ACCESS-OM3, `[ATM-TO-MED] RunPhase1` "is found twice"
@@ -115,9 +119,11 @@ page says how to turn them on and how to read them.
 ## Open questions
 
 - What the timers cost: no source here measures the overhead of ESMF's profiling, the FMS clocks or the UM's timers.
+  A reviewer reports that "ESMF Profiling has no measurable impact. ESMF trace has an performance impact (I want to
+  say 10% but could be even more)" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4821334039)).
 - Whether the ACCESS-AM3 release turns the UM's timers on: access-am3-configs is private.
-- Whether `LTIMER` is what turns on UM7's timer summary: the UM source was not checked
-  ([UM](../components/um.md#open-questions)).
+- Whether `LTIMER` is what turns on UM7's timer summary: the UM source was not checked, and a reviewer says it is
+  ([UM](../components/um.md#timers)).
 - How much of a component's `RunPhase1` in ACCESS-OM3 is waiting: the notebooks say these leave out the
   communication between components, but no source measures the waiting inside them.
 - The OASIS3-MCT and libaccessom2 timers and CMEPS's `med.log` are not parsed by v0.3
