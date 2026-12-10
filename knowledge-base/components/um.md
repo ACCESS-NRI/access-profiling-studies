@@ -78,6 +78,8 @@ As of `release-piControl-2.1` (the ESM1.5 release has the same values, except se
   ([L252-L253](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/atmosphere/namelists#L252-L253));
   `A_CONVECT_SEG_SIZE=20` ([L578](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/atmosphere/namelists#L578)),
   `A_SW_SEG_SIZE=20` and `A_LW_SEG_SIZE=20` ([L642-L644](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/atmosphere/namelists#L642-L644)).
+  A reviewer recalls that the "segment sizes were an important optimisation" (reviewer of this knowledge base,
+  2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4821030622)).
   The UM source and documentation were not available, so this page does not say what they change.
 - **Coupling.** The atmosphere and the sea ice exchange fields every 10800 s
   ([input_ice.nml L8](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/ice/input_ice.nml#L8);
@@ -89,6 +91,8 @@ As of `release-piControl-2.1` (the ESM1.5 release has the same values, except se
 - Both releases set `LTIMER=.TRUE.` and `L_IO_TIMER=.TRUE.` in `&NLSTCALL`
   ([namelists L82-L96](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/atmosphere/namelists#L82-L96);
   ESM1.5 [L95-L96](https://github.com/ACCESS-NRI/access-esm1.5-configs/blob/release-preindustrial+concentrations-2.0/atmosphere/namelists#L95-L96)).
+  A reviewer says that "LTIMER adds in the timers, and a final section with timings just before UM finishes
+  completely" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4821337306)).
   The UM writes an inclusive timer summary into the standard output of rank 0
   ([log-formats.md L14](https://github.com/ACCESS-NRI/access-profiling/blob/v0.3/documentation/docs/pages/access/log-formats.md?plain=1#L14)).
   In a payu run that file is `atmosphere/<UM_STDOUT_FILE>0`, here `atm.fort6.pe0`
@@ -118,7 +122,8 @@ As of `release-piControl-2.1` (the ESM1.5 release has the same values, except se
 - The even number of processes along x comes from access-profiling; it was not checked against the UM's source or
   documentation, which were not available.
 - What `NLST_MPP`, the segment sizes, `UM_SECTOR_SIZE` and the radiation steps do to the run time was not checked.
-- That `LTIMER` is what turns the timer summary on, and what `L_IO_TIMER` adds, were not checked in the UM source.
+- That `LTIMER` is what turns the timer summary on, which a reviewer says ([above](#timers)), and what `L_IO_TIMER`
+  adds, were not checked in the UM source.
 - The layouts, threads and I/O server of the ACCESS-AM3, ACCESS-rAM3 and ACCESS-CM3 suites were not read:
   `access-am3-configs` is private, and the other suites were not available here.
 - Which UM version does ACCESS-CM3 run? No public source read here states it.

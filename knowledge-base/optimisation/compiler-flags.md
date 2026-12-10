@@ -16,7 +16,8 @@ tags: [compiler-flags, reproducibility, cost]
   with a profile recorded from a run. NCI's advice for Gadi's nodes is on [Gadi](../platforms/gadi.md#building-for-the-nodes).
 - **Instruction sets.** As a forum post relays NCI's comments, runtime dispatch "has a very slight performance
   impact", and "For the best performance you would use -x" ([4698/5](https://forum.access-hive.org.au/t/4698/5)); but
-  an executable built with `-xsapphirerapids` "may not run on the normal queue, or any AMD cpus" ([4786/15](https://forum.access-hive.org.au/t/4786/15)).
+  an executable built with `-xsapphirerapids` "may not run on the normal queue, or any AMD cpus" ([4786/15](https://forum.access-hive.org.au/t/4786/15)),
+  the `normal` queue being on Cascade Lake nodes ([Gadi](../platforms/gadi.md#nodes)).
 - **How to tell.** An executable not built for its node can be slow: one author found a pre-built UM executable
   "significantly worse" on `normalsr` than on `normal` ([4698/1](https://forum.access-hive.org.au/t/4698/1)). A
   study compares builds of one configuration at one layout ([study design](../methodology/study-design.md)).
