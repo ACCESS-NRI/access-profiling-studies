@@ -82,6 +82,11 @@ with a MOM6 `LAYOUT` of 84,49
   `/g/data/vk83/prerelease/modules`
   ([config.yaml L82-L89](https://github.com/claireyung/access-om3-configs/blob/b4372bea8f614b57a82e4cbcb427a2f71f2d39e6/config.yaml#L82-L89)),
   and the study does not change it ([study](../studies/access-model-scaling/ACCESS-rOM3/panan4km_iceshelf.md)).
+  A reviewer believes the fork's work "has now been merged into the panan+isf branch", and says that using the fork
+  "is highly discouraged" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820978914)). Its commit
+  `b4372be` is not in the history of `dev-MC_panan4km_jra_iaf+isf`, up to
+  [`0b229f8`](https://github.com/ACCESS-NRI/access-om3-configs/commit/0b229f81980af208a380f19b69ca7655c4438088) of
+  2026-12-07, which has the same layout of ranks and other PIO settings ([PIO](../components/pio.md#performance-settings)).
 
 ## Where the layout is set
 
