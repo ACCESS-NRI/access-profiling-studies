@@ -1,0 +1,56 @@
+# Compares the pages of the external studies with the repositories of their notebooks, and fails with the list of
+# pages to revise (`python scripts/kb.py sources`, knowledge-base/README.md). It never runs on pull requests, so that
+# a change upstream does not block one. When the weekly run fails, it opens an issue with that list, or comments on
+# the one still open.
+name: Knowledge base sources
+
+on:
+  schedule:
+    - cron: '37 21 * * 0'  # weekly, early on Monday morning in Canberra
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # Installs only what was released a week ago or more: pip reads this from 26.1, 26.0 rejects it, older ignore it.
+  PIP_UPLOADED_PRIOR_TO: P7D
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: 3.12
+    - name: Install dependencies
+      run: python -m pip install ruamel.yaml==0.19.1
+    - name: Compare the external studies with their repositories
+      shell: bash
+      run: python scripts/kb.py sources | tee sources.txt
+    - name: Open an issue, or comment on the open one
+      if: failure() && github.event_name == 'schedule'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        TITLE: External study pages out of step with their notebooks
+      run: |
+        {
+          echo "The weekly \`python scripts/kb.py sources\` failed, at $RUN:"
+          echo
+          echo '```'
+          cat sources.txt 2>/dev/null || echo "(no output: an earlier step failed)"
+          echo '```'
+          echo
+          echo "To bring the pages in step, follow skills/revise-study/SKILL.md."
+        } > body.md
+        number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+          --jq 'map(select(.title == env.TITLE and (.pull_request | not))) | first | .number // empty')
+        if [ -n "$number" ]; then
+          gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -F body=@body.md
+        else
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -F body=@body.md
+        fi

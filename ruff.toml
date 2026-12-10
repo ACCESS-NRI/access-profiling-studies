@@ -1,0 +1,7 @@
+line-length = 120
+# The notebooks are run by people on Gadi and committed with their outputs; their revision is the SHA-256 of the
+# file, so a formatter must not rewrite them.
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "B", "C4", "SIM", "PTH", "UP", "I", "N", "C901"]

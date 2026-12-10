@@ -1,0 +1,73 @@
+# The rules that `python scripts/kb.py check` enforces on the pages of the knowledge base.
+# The vocabularies are the only terms the pages may use in `models`, `components`, `platforms`
+# and `tags`. To use a new term, add it here, in the same commit as the page that needs it.
+
+# The fields each type of page must have, by directory. Studies need more fields once complete,
+# and findings and studies may also have `superseded_by`: see README.md.
+page_types:
+  models: [summary, obtained_with]
+  components: [summary, obtained_with]
+  platforms: [summary]
+  tools: [summary]
+  methodology: [summary]
+  optimisation: [summary]
+  studies: [summary, progress, evidence]
+  findings: [summary, confidence, date, evidence, obtained_with]
+
+# The fields any page may have, besides those above.
+optional_fields: [models, components, platforms, tags, obtained_with, evidence, revision, date, superseded_by, outdated]
+
+enumerations:
+  progress: [planned, running, complete, abandoned]
+  confidence: [low, medium, high]
+
+vocabularies:
+  models: [ACCESS-OM2, ACCESS-OM3, ACCESS-rOM3, ACCESS-ESM1.5, ACCESS-ESM1.6, ACCESS-AM3, ACCESS-rAM3, ACCESS-CM3]
+  components:
+    - MOM5
+    - MOM6
+    - CICE4
+    - CICE5
+    - CICE6
+    - UM
+    - CABLE
+    - JULES
+    - UKCA
+    - WW3
+    - WOMBAT
+    - WOMBATlite
+    - CMEPS
+    - CDEPS
+    - OASIS3-MCT
+    - libaccessom2
+    - PIO
+    - FMS
+    - ESMF
+  # Gadi's node types, by processor. The queues that run on each are on platforms/gadi.md.
+  platforms: [gadi-sapphire-rapids, gadi-cascade-lake, gadi-broadwell, gadi-skylake]
+  tags:
+    - scaling
+    - layout
+    - decomposition
+    - load-balance
+    - coupling
+    - halo-exchange
+    - io
+    - threading
+    - process-placement
+    - compiler-flags
+    - time-stepping
+    - memory
+    - cost
+    - timers
+    - run-to-run-variability
+    - reproducibility
+
+# Repositories whose notebooks have study pages here, under studies/<name>/. Each notebook they
+# hold, matching `include` and not `exclude`, needs a study page. `kb.py sources` reports the
+# notebooks that changed, moved or appeared upstream since their pages were written.
+external_sources:
+  access-model-scaling:
+    repository: https://github.com/ACCESS-NRI/access-model-scaling
+    include: ["**/*.ipynb"]
+    exclude: ["archived/**", "docs/**"]
