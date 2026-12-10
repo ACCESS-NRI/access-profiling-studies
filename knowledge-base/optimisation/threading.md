@@ -14,13 +14,14 @@ tags: [threading, process-placement, layout]
   ranks) * (OMP threads)" ([4580/2](https://forum.access-hive.org.au/t/4580/2)).
 - Three things must agree. The code must be **built** with OpenMP; the threads must be **set** when it runs; and each
   rank must be **given** as many cores as it has threads, as `--map-by node:PE=2` does for AM3 below
-  ([process placement](process-placement.md)). With OpenMP, CICE asks for an `OMP_STACKSIZE` of 32M or more
-  ([CICE](../components/cice.md#performance-settings)).
+  ([process placement](process-placement.md)).
 - MOM6 can split each rank's domain into blocks for its threads, `NIBLOCK` × `NJBLOCK`, "(for openmp)"
   ([MOM_parameter_doc.layout L55-L58](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/docs/MOM_parameter_doc.layout#L55-L58)).
 - **When it may help.** For ACCESS-OM3 at 8 km, where "the limitation may be load balance between MOM6 and CICE6", the
   minutes of 9 September 2026 note that "A long-term improvement could exploit OpenMP threading in CICE6"
-  ([5906/19](https://forum.access-hive.org.au/t/5906/19)). With the UM, the I/O server needs threads (see below).
+  ([5906/19](https://forum.access-hive.org.au/t/5906/19)). A reviewer reports, though, that OpenMP "is buggy for
+  MOM6 (crashes) and not performant for CICE6" (reviewer of this knowledge base, 2026-12-07,
+  [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820265137)). With the UM, the I/O server needs threads (see below).
 - **Answers.** CICE's tests check that one or several threads give the same answers on its test cases
   ([reproducibility](../methodology/reproducibility.md#which-changes-keep-the-answers)); no such check was found for
   the ACCESS configurations.

@@ -36,7 +36,8 @@ and access-profiling lists MOM6 as a component of [ACCESS-CM3](../models/access-
   ([spack.yaml L71-L73](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.002/spack.yaml#L71-L73);
   [L76-L78](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.05.004/spack.yaml#L76-L78)).
   Its `openmp` variant defaults to off ([package.py L38](https://github.com/ACCESS-NRI/access-spack-packages/blob/2026.06.000/spack_repo/access/nri/packages/access_mom6/package.py#L38)),
-  and the ACCESS-OM3 `spack.yaml` does not turn it on.
+  and the ACCESS-OM3 `spack.yaml` does not turn it on. A reviewer reports that "OpenMP in MOM6 is both buggy and
+  non-performant" (reviewer of this knowledge base, 2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820968158)).
 
 ## Decomposition
 
@@ -58,6 +59,11 @@ Without a mask table, i × j must equal the number of ranks, or MOM6 stops
   tripolar stitch, and stops if it cannot drop any land block
   ([L516](https://github.com/ACCESS-NRI/MOM6/blob/2026.05.001/src/framework/MOM_domains.F90#L516),
   [L584-L621](https://github.com/ACCESS-NRI/MOM6/blob/2026.05.001/src/framework/MOM_domains.F90#L584-L621)).
+  In MOM6 `2026.11.000`, which `access-om3/2026.11.000` builds
+  ([spack.yaml L34-L36](https://github.com/ACCESS-NRI/ACCESS-OM3/blob/2026.11.000/spack.yaml#L34-L36)), it keeps the
+  limit on the shape of blocks and the stitch, but goes on with an unmasked layout, with a warning, when it cannot
+  drop any land block, and accepts a domain without land
+  ([MOM_domains.F90 L623-L631, L656-L658, L687-L696](https://github.com/ACCESS-NRI/MOM6/blob/2026.11.000/src/framework/MOM_domains.F90#L623-L696)).
 
 | | As of `release-MC_25km_jra_ryf-2.0-beta` | As of `release-MCW_100km_era_iaf-1.0-beta` |
 |---|---|---|
@@ -123,7 +129,8 @@ See [domain decomposition](../optimisation/domain-decomposition.md) and [threadi
 
 ## Open questions
 
-- No ACCESS-OM3 build checked here turns on MOM6's OpenMP, so threading MOM6 is untested in these configurations.
+- No ACCESS-OM3 build checked here turns on MOM6's OpenMP, and no measurement of it in these configurations was
+  found; a reviewer reports that it is buggy and does not perform ([Source](#source)).
 - Whether `AUTO_MASKTABLE` on 2429 ranks finds the same layout as the pinned 72 × 48 table was not checked.
 - How `IO_LAYOUT` and `PARALLEL_RESTARTFILES` change the time spent writing restarts was not measured.
 - The MOM6 settings of ACCESS-CM3 and ACCESS-rOM3 were not read: no ACCESS-CM3 configuration was available, and the
