@@ -96,7 +96,8 @@ python -m access.profiling guide            # how to write a study notebook (nee
 
 The notebooks need the environment of `requirements.txt`, set up on Gadi as [README.md](README.md) describes.
 
-CI: `.github/workflows/knowledge-base.yml` runs pre-commit and the tests on pushes and pull requests, and
+CI: `.github/workflows/knowledge-base.yml` runs pre-commit and the tests on pushes and pull requests,
+`.github/workflows/semi-linear-history.yml` fails a pull request whose branch holds a merge commit, and
 `.github/workflows/knowledge-base-sources.yml` runs `kb.py sources` every week, and opens an issue when it fails.
 
 ## Conventions

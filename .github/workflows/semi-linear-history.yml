@@ -1,0 +1,37 @@
+# Fails a pull request whose branch holds a merge commit, as access-profiling does. A branch is brought up to date by
+# rebasing it onto its base, never by merging its base into it: main merges by rebase only, so that each commit
+# reaches it with its trailer.
+name: Semi-linear history
+
+on:
+  pull_request:
+    # edited: also when the base changes, as when a stacked pull request is retargeted to main.
+    types: [opened, synchronize, reopened, edited]
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  check-semi-linear:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0
+    # Counts the merge commits between the base branch and the head of the pull request, not those of the commit
+    # checked out, which is the merge that GitHub makes of the pull request into its base.
+    - name: Verify there are no merge commits
+      env:
+        BASE_REF: ${{ github.base_ref }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        BASE_SHA="$(git rev-parse "origin/$BASE_REF")"
+        MERGE_COUNT=$(git rev-list --merges --count "$BASE_SHA..$HEAD_SHA")
+        if [ "$MERGE_COUNT" -gt 0 ]; then
+          echo "Error: the branch holds $MERGE_COUNT merge commit(s):"
+          git log --merges --format='  %h %s' "$BASE_SHA..$HEAD_SHA"
+          echo "Rebase it onto $BASE_REF instead."
+          exit 1
+        fi
+        echo "No merge commits between $BASE_REF and the head of the pull request."
