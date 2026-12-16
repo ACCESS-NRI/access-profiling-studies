@@ -91,6 +91,14 @@ reports: "For CICE5, max_blocks must be 1 (i.e., the block sizes must exactly di
 and can be set to -1 for OM2" (reviewer of this knowledge base, 2026-12-07,
 [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820118497); again on
 2026-12-16, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4944915446)).
+An open issue of cice5, opened on 2026-02-01, reports a related failure: with `cice5@2026.01.000` built with
+`nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`, ACCESS-ESM1.6's default then, setting `blckx=36` "(without
+changing the runtime `nprocs`) fails for unknown reasons" ([issue 90](https://github.com/ACCESS-NRI/cice5/issues/90)).
+That block size divides the grid, but makes 10 blocks for 12 ranks. With the 12 ranks and `slenderX1` of
+`release-piControl-2.1` ([cice_in.nml L27-L29](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/ice/cice_in.nml#L27-L29)),
+the coupling above would give each rank a box 30 points wide, against blocks of 36. The code of the box is the same
+at `2026.01.000` ([cpl_interface.F90 L316-L319](https://github.com/ACCESS-NRI/cice5/blob/2026.01.000/drivers/access/cpl_interface.F90#L316-L319)), and so is
+`proc_decomposition`, which lays out the ranks ([ice_distribution.F90 L199-L333](https://github.com/ACCESS-NRI/cice5/blob/2026.01.000/source/ice_distribution.F90#L199-L333)).
 `access-om2/2026.08.002` builds `cice5@2026.10.000`
 ([spack.yaml L20-L23](https://github.com/ACCESS-NRI/ACCESS-OM2/blob/2026.08.002/spack.yaml#L20-L23)), and
 `access-esm1p6/2026.04.002` builds `cice5@2026.07.000` with `nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`
@@ -194,6 +202,7 @@ so CICE5's `Cat Conv` timer, whose name has a space, is dropped; `main` reads it
   not read.
 - Whether ACCESS-ESM1.6 with `cice5@2026.10.000` aborts, or runs with wrong coupling fields, when a block size does
   not divide the grid was not tested: only its code was read ([above](#decomposition)), and the README and a comment
-  of that code say such blocks are fine.
+  of that code say such blocks are fine. The cause of the failure that cice5 issue 90 reports for a related case was
+  not found either ([above](#decomposition)).
 - No ACCESS build checked here turns on CICE's OpenMP, and no measurement of it in these configurations was found;
   a reviewer reports that it does not perform for CICE6 ([above](#decomposition)).
