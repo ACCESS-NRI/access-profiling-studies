@@ -80,6 +80,16 @@ As of `release-piControl-2.1` (the ESM1.5 release has the same values, except se
   `A_SW_SEG_SIZE=20` and `A_LW_SEG_SIZE=20` ([L642-L644](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/atmosphere/namelists#L642-L644)).
   A reviewer recalls that the "segment sizes were an important optimisation" (reviewer of this knowledge base,
   2026-12-07, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4821030622)).
+  The reviewer's source is [issue 233](https://github.com/ACCESS-NRI/access-esm1.6-configs/issues/233) of access-esm1.6-configs, open from 2025-10-15 to 2025-12-04, which
+  compared sizes from 8 to 128 in runs of ACCESS-ESM1.6's pre-industrial and AMIP configurations of the time; it
+  names no model version, module or queue. In the AMIP configuration on 208 cores, with all three sizes at 20,
+  the best of three runs did 25.0 simulated years a day, against 21.7 with 80
+  ([comment](https://github.com/ACCESS-NRI/access-esm1.6-configs/issues/233#issuecomment-3539521814)). With 24, `AP2 Convection` took 265.60 s instead of 423.85 s, and
+  `AP1 Radiation` 187.47 s instead of 239.21 s ([comment](https://github.com/ACCESS-NRI/access-esm1.6-configs/issues/233#issuecomment-3539528015)). In the pre-industrial
+  configuration on 416 cores, the sizes alone moved the throughput by at most 0.1 of a year a day, from 21.3 with 80
+  ([comment](https://github.com/ACCESS-NRI/access-esm1.6-configs/issues/233#issuecomment-3408569946)). The configurations took sizes of 20, together with a layout on 5
+  nodes, in commit [`8e8e868`](https://github.com/ACCESS-NRI/access-esm1.6-configs/commit/8e8e868cc33c8ea6bb8f33c15b75c466f58aa605)
+  of 2025-11-19, which `release-piControl-1.0` and later contain ([comment](https://github.com/ACCESS-NRI/access-esm1.6-configs/issues/233#issuecomment-3614280004)).
   The UM source and documentation were not available, so this page does not say what they change.
 - **Coupling.** The atmosphere and the sea ice exchange fields every 10800 s
   ([input_ice.nml L8](https://github.com/ACCESS-NRI/access-esm1.6-configs/blob/release-piControl-2.1/ice/input_ice.nml#L8);
@@ -121,7 +131,9 @@ As of `release-piControl-2.1` (the ESM1.5 release has the same values, except se
 
 - The even number of processes along x comes from access-profiling; it was not checked against the UM's source or
   documentation, which were not available.
-- What `NLST_MPP`, the segment sizes, `UM_SECTOR_SIZE` and the radiation steps do to the run time was not checked.
+- What `NLST_MPP`, `UM_SECTOR_SIZE` and the radiation steps do to the run time was not checked.
+- The runs of issue 233 on the segment sizes ([above](#performance-settings)) are not packaged as a study, and the
+  issue does not give the model version they ran.
 - That `LTIMER` is what turns the timer summary on, which a reviewer says ([above](#timers)), and what `L_IO_TIMER`
   adds, were not checked in the UM source.
 - The layouts, threads and I/O server of the ACCESS-AM3, ACCESS-rAM3 and ACCESS-CM3 suites were not read:
