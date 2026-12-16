@@ -78,6 +78,19 @@ and the executable is `cice_<driver>.exe`
 `max_blocks = -1` is then recommended, each task setting it to the blocks it owns; the `access` driver requires
 `max_blocks == 1`, "exactly one block per task", and aborts at startup otherwise, while the `auscom` driver has no
 such restriction ([L55-L74](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/README.md?plain=1#L55-L74)).
+The README adds that the block sizes need not divide the grid, the decomposition being padded
+([L52-L54](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/README.md?plain=1#L52-L54)), and a comment of the `access` driver says that blocks that overhang
+are fine ([cpl_interface.F90 L198-L206](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/drivers/access/cpl_interface.F90#L198-L206)). That driver's coupling, though, gives each rank a box of
+`nx_global/nprocsX` by `ny_global/nprocsY` points, in integer division ([L333-L337](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/drivers/access/cpl_interface.F90#L333-L337)): it is the
+partition it gives OASIS ([L1491-L1496](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/drivers/access/cpl_interface.F90#L1491-L1496)), and the array it receives the fields of the atmosphere
+and the ocean in ([L765, L814, L991](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/drivers/access/cpl_interface.F90#L765)). It then copies that box into the interior of the rank's block, of
+`block_size_x` by `block_size_y` points ([L852-L853, L1024-L1025](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/drivers/access/cpl_interface.F90#L852-L853);
+[ice_blocks.F90 L152-L155](https://github.com/ACCESS-NRI/cice5/blob/2026.10.000/source/ice_blocks.F90#L152-L155)). With one block per rank, the ranks laid out as
+the blocks are, the box is smaller than the block whenever a block size does not divide the grid. A reviewer
+reports: "For CICE5, max_blocks must be 1 (i.e., the block sizes must exactly divide the grid sizes) for ESM1.6,
+and can be set to -1 for OM2" (reviewer of this knowledge base, 2026-12-07,
+[comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4820118497); again on
+2026-12-16, [comment](https://github.com/ACCESS-NRI/access-profiling-studies/pull/2#discussion_r4944915446)).
 `access-om2/2026.08.002` builds `cice5@2026.10.000`
 ([spack.yaml L20-L23](https://github.com/ACCESS-NRI/ACCESS-OM2/blob/2026.08.002/spack.yaml#L20-L23)), and
 `access-esm1p6/2026.04.002` builds `cice5@2026.07.000` with `nxglob=360 nyglob=300 blckx=30 blcky=300 mxblcks=1`
@@ -179,5 +192,8 @@ so CICE5's `Cat Conv` timer, whose name has a space, is dropped; `main` reads it
   ACCESS-ESM1.6 pull request 221 do ([ACCESS-ESM1.6](../models/access-esm1.6.md)).
 - Whether CICE6's guidance on block sizes holds for the CICE4 and CICE5 forks was not checked; CICE4's source was
   not read.
+- Whether ACCESS-ESM1.6 with `cice5@2026.10.000` aborts, or runs with wrong coupling fields, when a block size does
+  not divide the grid was not tested: only its code was read ([above](#decomposition)), and the README and a comment
+  of that code say such blocks are fine.
 - No ACCESS build checked here turns on CICE's OpenMP, and no measurement of it in these configurations was found;
   a reviewer reports that it does not perform for CICE6 ([above](#decomposition)).
