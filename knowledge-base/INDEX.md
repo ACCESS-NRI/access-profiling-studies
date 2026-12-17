@@ -76,7 +76,7 @@ None yet.
 
 ### Findings: ACCESS-OM3
 
-None yet.
+- [ACCESS-OM3 at 100 km falls below 60% efficiency at 4 nodes](findings/om3-mc-100km-scaling.md): ACCESS-OM3 MC_100km_jra_ryf on Sapphire Rapids falls below 60% parallel efficiency at 4 nodes; its production runs use 3 nodes, at about 60%. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-rOM3
 
