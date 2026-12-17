@@ -6,7 +6,7 @@ description: Recommends a parallel layout for an ACCESS model (the cores, thread
 # Choosing a layout
 
 A layout gives each component its cores, threads and decomposition
-(`knowledge-base/glossary.md`). The answer weighs what the knowledge base knows against
+([glossary](../../knowledge-base/glossary.md#layout)). The answer weighs what the knowledge base knows against
 how close its versions are to the run at hand.
 
 ## 1. The run at hand
@@ -16,15 +16,15 @@ throughput, or the lowest cost for a given time.
 
 ## 2. What is known
 
-- The page of the model in `knowledge-base/models/`: how its components run together, and the
+- The page of the model in [models/](../../knowledge-base/models/): how its components run together, and the
   files and keys that set its layout.
-- The pages of its components in `knowledge-base/components/`: their decompositions and
+- The pages of its components in [components/](../../knowledge-base/components/): their decompositions and
   constraints.
 - Its findings, through the model's heading in [INDEX.md](../../knowledge-base/INDEX.md), and the studies they
   pin. Weigh each by how close its `obtained_with` is to the run at hand, and say so when they differ.
-- `knowledge-base/platforms/gadi.md`: a run over one node pays for whole nodes.
-- `knowledge-base/optimisation/coupled-load-balance.md` and
-  `knowledge-base/optimisation/domain-decomposition.md`.
+- [Gadi](../../knowledge-base/platforms/gadi.md#charging): a run over one node pays for whole nodes.
+- [Coupled load balance](../../knowledge-base/optimisation/coupled-load-balance.md) and
+  [domain decomposition](../../knowledge-base/optimisation/domain-decomposition.md).
 
 ## 3. The candidates
 
@@ -39,7 +39,7 @@ constraints.
 - When it does not, say what is uncertain, and design a study of the best layout for the budget with
   [design-study](../design-study/SKILL.md).
 - Say whether the new layout keeps the answers of the model bit-for-bit, as far as
-  `knowledge-base/methodology/reproducibility.md` knows, and how to check it.
+  [reproducibility](../../knowledge-base/methodology/reproducibility.md) knows, and how to check it.
 
 ## Working on a configuration
 
@@ -51,4 +51,4 @@ the change there.
 
 - Within a budget, the cores one component gains, another loses, and the run may then wait for that one.
 - A layout that the model accepts can still change its answers. Check
-  `knowledge-base/methodology/reproducibility.md` before saying that it does not.
+  [reproducibility](../../knowledge-base/methodology/reproducibility.md) before saying that it does not.
