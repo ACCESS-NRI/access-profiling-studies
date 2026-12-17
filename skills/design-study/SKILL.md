@@ -20,7 +20,7 @@ the study page. People run the cells that act on the study.
 
 - Choose the configuration: a release tag, or a commit of a `dev-` branch. Its `config.yaml` loads the model
   module, unless the study loads another through its control options.
-- The page of the model in `knowledge-base/models/` says how its versions are written. They go in
+- The page of the model in [models/](../../knowledge-base/models/) says how its versions are written. They go in
   `obtained_with` on the study page ([Versions](../../knowledge-base/README.md#versions)).
 
 ## 3. The kind of study and its experiments
@@ -28,15 +28,15 @@ the study page. People run the cells that act on the study.
 - Choose the kind from the table of access-profiling's guide (`python -m access.profiling guide`): a scaling
   study, the best layout for a budget, a setting varied across the sizes, a comparison of configurations, or
   the variability from one run to the next.
-- Read `knowledge-base/methodology/study-design.md` for the sizes, the simulated period and
-  the repeats, `knowledge-base/methodology/reading-timers.md` for the regions, and
-  `knowledge-base/platforms/gadi.md` for why sizes are whole nodes.
+- Read [study design](../../knowledge-base/methodology/study-design.md) for the sizes, the simulated period and
+  the repeats, [reading timers](../../knowledge-base/methodology/reading-timers.md) for the regions, and
+  [Gadi](../../knowledge-base/platforms/gadi.md#charging) for why sizes are whole nodes.
 
 ## 4. The size of the plan
 
 Before anything is generated, state the number of experiments, the cores and walltime of each, and the
 project they are charged to. Give their cost in SU only if access-profiling computes it, and otherwise say that it
-does not (`knowledge-base/methodology/metrics.md`). The plan cell shows the experiments and
+does not ([metrics](../../knowledge-base/methodology/metrics.md)). The plan cell shows the experiments and
 creates nothing: read it, and make the allocation strategy stricter if it plans more than the question needs.
 
 ## 5. The notebook and the page

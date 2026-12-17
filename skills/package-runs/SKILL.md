@@ -23,21 +23,25 @@ cannot read is a gap to report there.
 - Each run is a payu experiment, the directory with its `config.yaml` and the `archive` link payu creates, or a
   Rose suite.
 - The runs have finished, and wrote the timers that the model's application reads
-  (`knowledge-base/methodology/reading-timers.md`). A run of ACCESS-OM3, for example,
-  writes ESMF's profiling summary only if `ESMF_RUNTIME_PROFILE` was turned on.
+  ([reading timers](../../knowledge-base/methodology/reading-timers.md)). A run of ACCESS-OM3, for example,
+  writes ESMF's profiling summary only if `ESMF_RUNTIME_PROFILE` was turned on, as the development branches of
+  access-om3-configs do since November 2026 ([ESMF profiling](../../knowledge-base/tools/esmf-profiling.md)).
 - They simulate the same period, with the same start and length, or their times cannot be compared.
 - They all sit inside one directory, which becomes the working directory. A symbolic link to a run elsewhere is
   not accepted.
 
 ## 3. Read the versions from each run
 
-access-profiling records the versions of the experiments it generates, not of those it adds (as of v0.3), so
-read them from the runs:
+access-profiling v0.3 records the versions of the experiments it generates, not of those it adds
+([access-profiling issue 138](https://github.com/ACCESS-NRI/access-profiling/issues/138)). After v0.3, its `main`
+also records what Payu or Rose recorded of each added run, in the history of the study file
+([access-profiling](../../knowledge-base/tools/access-profiling.md#fixed-after-v03)). Either way, read them from the
+runs, and check them against that history where it has them:
 
 - For a payu run, the repository of its control directory (`git -C <run> remote get-url origin`) and the
   commit it started from. payu's run log, on by default, commits the changed configuration files as
   "<date>: Run <n>" as each run starts, though not all of them: MOM6's `MOM_input`, for one, is left out
-  (`knowledge-base/methodology/study-design.md`). In
+  ([study design](../../knowledge-base/methodology/study-design.md#studies-of-existing-runs)). In
   `git -C <run> log`, the run started from the last such commit, or from the newest commit before its start if
   there is none. A change still uncommitted (`git -C <run> status --porcelain`) came after it, unless the run
   log was off (`runlog` in `config.yaml`) or the file is one it leaves out: then ask the person.

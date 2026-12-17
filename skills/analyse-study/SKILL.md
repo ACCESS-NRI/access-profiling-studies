@@ -14,17 +14,17 @@ It computes nothing.
 - The runs simulate the same period, and ran with the versions on the study page: compare the output of
   `show_versions()` and the controls with `obtained_with`.
 - A study with repeats reduces them as the guide says (`select_best_run`, `aggregate_runs` or `split_runs`),
-  and its page says how (`knowledge-base/methodology/run-to-run-variability.md`).
+  and its page says how ([run-to-run variability](../../knowledge-base/methodology/run-to-run-variability.md)).
 
 ## 2. Read the results
 
 Read only the tables and plots of access-profiling: times by region, speedup and parallel efficiency, and the
-minimum, mean and maximum over the PEs (`knowledge-base/methodology/metrics.md`,
-`knowledge-base/methodology/reading-timers.md`).
+minimum, mean and maximum over the PEs ([metrics](../../knowledge-base/methodology/metrics.md),
+[reading timers](../../knowledge-base/methodology/reading-timers.md)).
 
 - **The whole model first**, then each component, against the cores of the job and of the component.
 - **The critical path**: which component the run waits for, at each size
-  (`knowledge-base/glossary.md`).
+  ([glossary](../../knowledge-base/glossary.md#critical-path)).
 - **Imbalance**: where the maximum over the PEs stands well above the mean.
 - **Where efficiency falls**, and which component it falls in first.
 
