@@ -78,6 +78,7 @@ None yet.
 
 - [ACCESS-OM3 at 100 km falls below 60% efficiency at 4 nodes](findings/om3-mc-100km-scaling.md): ACCESS-OM3 MC_100km_jra_ryf on Sapphire Rapids falls below 60% parallel efficiency at 4 nodes; its production runs use 3 nodes, at about 60%. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
 - [ACCESS-OM3 at 25 km drops to about 80% efficiency at 4 nodes](findings/om3-mc-25km-scaling.md): ACCESS-OM3 MC_25km_jra_ryf on Sapphire Rapids drops to about 80% efficiency at 4 nodes and below 60% at 32; production runs use 26 nodes, at about 60%. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@29ccf118e5bd (dev-MC_25km_jra_ryf), access-om3/2026.05.004 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling
+- [ACCESS-OM3 at 100 km with waves falls below 80% efficiency at 2 nodes](findings/om3-mcw-100km-scaling.md): ACCESS-OM3 MCW_100km_era_iaf (with WW3) on Sapphire Rapids falls below 80% efficiency at 2 nodes, its production size, at about 75%. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, MOM6, CICE6, WW3, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-rOM3
 
