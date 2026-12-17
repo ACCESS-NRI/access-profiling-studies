@@ -1,0 +1,19 @@
+# Keeps the actions of the workflows, pinned to commits, and the hooks of pre-commit up to date. Like
+# PIP_UPLOADED_PRIOR_TO in the workflows, it proposes a release only a week after it is out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

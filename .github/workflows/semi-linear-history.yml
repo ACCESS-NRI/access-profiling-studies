@@ -1,6 +1,7 @@
 # Fails a pull request whose branch holds a merge commit, as access-profiling does. A branch is brought up to date by
-# rebasing it onto its base, never by merging its base into it: main merges by rebase only, so that each commit
-# reaches it with its trailer.
+# rebasing it onto its base, never by merging its base into it, so that the only merge commits on main are those
+# of its pull requests. The history of main stays semi-linear only if its ruleset also requires branches to be up to
+# date before merging: this check does not run again when main moves, so it cannot see a branch fall behind.
 name: Semi-linear history
 
 on:

@@ -35,9 +35,9 @@ known about the performance of those models. It has two parts:
   ([package-runs](skills/package-runs/SKILL.md)), and record their account only where no runs exist
   ([record-knowledge](skills/record-knowledge/SKILL.md)). Never rewrite or remove what a person provided: add
   the evidence that disagrees next to it, and tell a person.
-- **A person reviews every change.** Changes to this repository go through a pull request, which merges by
-  rebase once a person has checked it, so each commit keeps its trailer. Never push to `main`, nor merge a pull
-  request.
+- **A person reviews every change.** Changes to this repository go through a pull request, which merges with a
+  merge commit once a person has checked it, so each commit keeps its trailer. Never push to `main`, nor merge a
+  pull request.
 - **Never push to a configuration or model repository.** A person proposes changes there.
 - **Surgical changes.** Every changed line traces to the request. Leave other people's text as it is, beyond a
   mechanical fix.

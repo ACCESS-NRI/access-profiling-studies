@@ -1,0 +1,31 @@
+# The maintainers own the infrastructure of this repository: its tooling, CI and configuration, the framework of the
+# knowledge base, and the guidance for agents. The knowledge itself has no code owner: the studies and their
+# notebooks, the pages and the findings, the glossary and the generated index. A change to it needs the approval of
+# any reviewer with write access, as the ruleset of main requires.
+
+# Tooling, CI and configuration
+/.github/                       @micaeljtoliveira @manodeep
+/scripts/                       @micaeljtoliveira @manodeep
+/tests/                         @micaeljtoliveira @manodeep
+/.pre-commit-config.yaml        @micaeljtoliveira @manodeep
+/ruff.toml                      @micaeljtoliveira @manodeep
+/.gitattributes                 @micaeljtoliveira @manodeep
+/.gitignore                     @micaeljtoliveira @manodeep
+/requirements.txt               @micaeljtoliveira @manodeep
+/LICENSE                        @micaeljtoliveira @manodeep
+/COPYRIGHT.txt                  @micaeljtoliveira @manodeep
+
+# The framework of the knowledge base: its conventions, schema and templates
+/knowledge-base/README.md       @micaeljtoliveira @manodeep
+/knowledge-base/schema.yaml     @micaeljtoliveira @manodeep
+/knowledge-base/templates/      @micaeljtoliveira @manodeep
+
+# The guidance for agents
+/AGENTS.md                      @micaeljtoliveira @manodeep
+/CLAUDE.md                      @micaeljtoliveira @manodeep
+/skills/                        @micaeljtoliveira @manodeep
+/.claude/                       @micaeljtoliveira @manodeep
+/.agents/                       @micaeljtoliveira @manodeep
+
+# The README of the project
+/README.md                      @micaeljtoliveira @manodeep
