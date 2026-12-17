@@ -77,6 +77,7 @@ None yet.
 ### Findings: ACCESS-OM3
 
 - [CICE6 scales worse than MOM6 in ACCESS-OM3](findings/om3-cice6-scales-worse-than-mom6.md): In three ACCESS-OM3 configurations on Sapphire Rapids, CICE6 scales worse than MOM6, and the studies call it a limit to the scaling of the model. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@7d4166c9e812 (dev-MC_100km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@29ccf118e5bd (dev-MC_25km_jra_ryf), access-om3/2026.05.004; ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, MOM6, CICE6, gadi-sapphire-rapids, scaling, load-balance
+- [More shared cores with CICE6's roundrobin cut ACCESS-OM3 MCW 100 km's time by a fifth at 1800 s coupling](findings/om3-mcw-100km-shared-ranks-roundrobin.md): At a 1800 s coupling step on 208 cores, ACCESS-OM3 MCW_100km_era_iaf ran 21% faster with 56 shared ranks and CICE6 roundrobin than with 24 and cartesian. (medium confidence, 2026-10-23) · versions: ACCESS-NRI/access-om3-configs@393901eb18cc (dev-MCW_100km_era_iaf), access-om3/2026.05.004 · applies to: ACCESS-OM3, CICE6, CMEPS, MOM6, WW3, gadi-sapphire-rapids, load-balance, layout, decomposition, coupling
 
 ### Findings: ACCESS-rOM3
 
