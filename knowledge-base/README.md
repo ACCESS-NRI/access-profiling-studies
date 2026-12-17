@@ -120,9 +120,9 @@ a person has checked it. So what is on `main` has been reviewed, and what an ope
 is a draft. Pages carry no state of review: git keeps it.
 
 - An agent proposes its changes through a pull request. It never pushes to `main`, nor merges a pull request.
-- A pull request merges by rebase, the only method `main` allows, so each of its commits reaches `main` with its
-  trailer. A squash would credit a person's lines to an agent, and fold findings that are commits of their own
-  into one.
+- A pull request merges with a merge commit, the only method `main` allows, so each of its commits reaches `main`
+  with its trailer. A squash would credit a person's lines to an agent, and fold findings that are commits of
+  their own into one.
 - On a branch, `git diff --name-only origin/main...HEAD -- knowledge-base` lists the pages that are drafts,
   those of the pull requests it is stacked on included.
 
