@@ -76,7 +76,7 @@ None yet.
 
 ### Findings: ACCESS-OM3
 
-None yet.
+- [WW3 scales well only up to 2 nodes in ACCESS-OM3 MCW_100km_era_iaf](findings/om3-mcw-100km-ww3-scaling.md): In ACCESS-OM3 MCW_100km_era_iaf on Sapphire Rapids, WW3 scales well only up to 2 nodes of the whole model; beyond, its time falls much less. (medium confidence, 2026-10-06) · versions: ACCESS-NRI/access-om3-configs@2c87c1f71dcd (dev-MCW_100km_era_iaf), access-om3/2026.05.003 · applies to: ACCESS-OM3, WW3, gadi-sapphire-rapids, scaling
 
 ### Findings: ACCESS-rOM3
 
