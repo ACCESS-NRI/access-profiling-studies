@@ -1,0 +1,3 @@
+# Notebooks are committed as they are, outputs included, and `kb.py check` hashes them as they are on disk: no
+# clean filter (such as nbstripout) and no conversion of line endings, whatever a person's global settings are.
+*.ipynb -filter -text
