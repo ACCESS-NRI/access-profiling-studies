@@ -23,7 +23,7 @@ AI agents: follow AGENTS.md, and report only what you actually ran. A check you 
 - [ ] What a person provided is attributed to them and kept as they wrote it, or nothing a person provided changed
 - [ ] A changed notebook is committed with its study page, and each new or changed finding is a commit of its own
 - [ ] Each commit an agent made carries its `Co-Authored-By:` trailer
-- [ ] The branch is rebased onto its base, with no merge commit in it
+- [ ] The branch is rebased onto the current tip of its base, with no merge commit in it
 
 ## Notes for reviewers
 
